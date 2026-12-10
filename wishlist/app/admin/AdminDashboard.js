@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Brand from '@/components/Brand';
 import PasswordPanel from './PasswordPanel';
+import MessagesPanel from './MessagesPanel';
 import { BUSINESS_TYPES, STATUSES, CONTACT_METHODS, typeLabel, statusLabel, telDigits, waDigits } from '@/lib/fields';
 
 const STATUS_COLOR = { new: '#1f7a5a', contacted: '#b89a62', onboarding: '#3f6fb5', live: '#173d36', not_fit: '#a2432f' };
@@ -21,9 +22,11 @@ function ContactLinks({ e }) {
   );
 }
 
-export default function AdminDashboard({ initialEntries, dbError, setupPassword = false, passwordChangedAt = null, minPassword = 10 }) {
+export default function AdminDashboard({ initialEntries, initialMessages = [], initialTab = 'wishlist', dbError, setupPassword = false, passwordChangedAt = null, minPassword = 10 }) {
   const router = useRouter();
   const [entries, setEntries] = useState(initialEntries);
+  const [messages, setMessages] = useState(initialMessages);
+  const [tab, setTab] = useState(initialTab);
   const [q, setQ] = useState('');
   const [type, setType] = useState('');
   const [status, setStatus] = useState('');
@@ -34,7 +37,12 @@ export default function AdminDashboard({ initialEntries, dbError, setupPassword 
   const [refreshing, setRefreshing] = useState(false);
   const [pwOpen, setPwOpen] = useState(false);
 
-  useEffect(() => { setEntries(initialEntries); setRefreshing(false); }, [initialEntries]);
+  useEffect(() => { setEntries(initialEntries); setMessages(initialMessages); setRefreshing(false); }, [initialEntries, initialMessages]);
+  const newMessages = messages.filter(m => (m.status || 'new') === 'new').length;
+  const pickTab = t => {
+    setTab(t); setOpenId(null);
+    window.history.replaceState(null, '', t === 'messages' ? '/admin?tab=messages' : '/admin');
+  };
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t); }, [toast]);
   useEffect(() => {
     if (!openId) return;
@@ -106,11 +114,27 @@ export default function AdminDashboard({ initialEntries, dbError, setupPassword 
 
       <main className="admin-main">
         <div className="container-wg">
+          <div className="admin-tabs" role="tablist" aria-label="Dashboard sections">
+            <button type="button" role="tab" id="tab-wishlist" aria-controls="panel-wishlist" aria-selected={tab === 'wishlist'} className={tab === 'wishlist' ? 'active' : ''} onClick={() => pickTab('wishlist')}>
+              <i className="bi bi-people" aria-hidden="true" />Wish list<span className="cnt">{entries.length}</span>
+            </button>
+            <button type="button" role="tab" id="tab-messages" aria-controls="panel-messages" aria-selected={tab === 'messages'} className={tab === 'messages' ? 'active' : ''} onClick={() => pickTab('messages')}>
+              <i className="bi bi-chat-left-text" aria-hidden="true" />Messages{newMessages ? <span className="cnt new">{newMessages} new</span> : <span className="cnt">{messages.length}</span>}
+            </button>
+          </div>
+
           <div className="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
-            <div>
-              <h1 className="h3 mb-1">People who want to join WeGaat</h1>
-              <p className="text-grey mb-0">Everyone who filled in the wish list form, newest first. Times are Kampala time.</p>
-            </div>
+            {tab === 'messages' ? (
+              <div>
+                <h1 className="h3 mb-1">Messages to the WeGaat team</h1>
+                <p className="text-grey mb-0">Sent with the "Contact the WeGaat team" form, newest first. Times are Kampala time.</p>
+              </div>
+            ) : (
+              <div>
+                <h1 className="h3 mb-1">People who want to join WeGaat</h1>
+                <p className="text-grey mb-0">Everyone who filled in the wish list form, newest first. Times are Kampala time.</p>
+              </div>
+            )}
             <button className="btn btn-line btn-sm" type="button" disabled={refreshing} onClick={() => { setRefreshing(true); router.refresh(); }}>
               <i className="bi bi-arrow-repeat me-1" aria-hidden="true" />{refreshing ? 'Refreshing' : 'Refresh'}
             </button>
@@ -128,6 +152,9 @@ export default function AdminDashboard({ initialEntries, dbError, setupPassword 
             <div className="alert-wg mb-4" role="alert"><strong>Database not reachable.</strong> {dbError}</div>
           ) : null}
 
+          {tab === 'messages' ? (
+            <MessagesPanel messages={messages} setMessages={setMessages} onToast={setToast} />
+          ) : (<div role="tabpanel" id="panel-wishlist" aria-labelledby="tab-wishlist">
           <div className="stat-grid">
             <div className="stat"><div className="lbl"><i className="bi bi-people" aria-hidden="true" />Total</div><div className="val">{stats.total}</div><div className="sub" suppressHydrationWarning>{stats.week} in the last 7 days</div></div>
             <div className="stat"><div className="lbl"><i className="bi bi-buildings" aria-hidden="true" />Developers</div><div className="val">{stats.developer}</div></div>
@@ -194,10 +221,11 @@ export default function AdminDashboard({ initialEntries, dbError, setupPassword 
             )}
           </div>
           <p className="small text-grey mt-3 mb-0">Showing {list.length} of {entries.length}.</p>
+          </div>)}
         </div>
       </main>
 
-      {open ? (
+      {open && tab === 'wishlist' ? (
         <>
           <div className="drawer-back" onClick={() => setOpenId(null)} />
           <aside className="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">

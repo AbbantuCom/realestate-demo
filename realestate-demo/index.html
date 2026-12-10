@@ -399,6 +399,62 @@ body.is-home main#sfMain{margin-top:calc(var(--header-h) * -1)}
 .sf-footer a{color:rgba(247,244,237,.7)}
 .sf-footer a:hover{color:var(--wg-gold)}
 .sf-footer .brand-word{color:var(--wg-ivory)}
+/* Nav dropdowns and the two wish list buttons */
+.sf-dd .dd-toggle{background:none;border:0;display:inline-flex;align-items:center;gap:.3rem}
+.sf-dd .dd-toggle .bi-chevron-down,.dd-chev{font-size:.65rem;transition:transform .25s var(--ease)}
+.sf-dd .dd-toggle[aria-expanded="true"] .bi-chevron-down,[aria-expanded="true"]>.dd-chev{transform:rotate(180deg)}
+.sf-icon-link .dd-chev{font-size:.65rem;margin-left:-.1rem}
+.sf-dd-menu{min-width:270px;padding:.4rem;margin-top:.35rem!important}
+.sf-dd-menu .dropdown-item{align-items:flex-start;padding:.6rem .7rem;white-space:normal}
+.sf-dd-menu .dropdown-item>i{font-size:1.05rem;color:var(--wg-forest);margin-top:.1rem;flex:none}
+.sf-dd-menu .dropdown-item strong{display:block;font-weight:600;font-size:.9rem;color:var(--wg-ink)}
+.sf-dd-menu .dropdown-item small{display:block;color:var(--wg-grey);font-size:.76rem}
+.sf-dd-menu .dropdown-item.active{background:var(--wg-forest-100);color:var(--wg-ink)}
+.sf-dd-menu .dropdown-item:active strong,.sf-dd-menu .dropdown-item:active small,.sf-dd-menu .dropdown-item:active>i{color:#fff}
+.btn-join,.btn-team,.btn-team-light{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap;font-size:.86rem;font-weight:600;padding:.5rem .95rem;border-radius:var(--radius-sm)}
+.btn-join{background:var(--wg-gold);border:1px solid var(--wg-gold);color:var(--wg-forest-900)}
+.btn-join:hover,.btn-join:focus-visible{background:#C8AB74;border-color:#C8AB74;color:var(--wg-forest-900)}
+.btn-team{background:transparent;border:1px solid var(--wg-forest);color:var(--wg-forest)}
+.btn-team:hover,.btn-team:focus-visible{background:var(--wg-forest);color:var(--wg-ivory)}
+.btn-team-light{background:transparent;border:1px solid rgba(247,244,237,.45);color:var(--wg-ivory)}
+.btn-team-light:hover,.btn-team-light:focus-visible{background:var(--wg-ivory);border-color:var(--wg-ivory);color:var(--wg-forest-900)}
+.btn-team .nl-short{display:none}
+body.is-home .sf-header:not(.is-scrolled) .btn-team{border-color:rgba(247,244,237,.6);color:var(--wg-ivory)}
+body.is-home .sf-header:not(.is-scrolled) .btn-team:hover{background:var(--wg-ivory);color:var(--wg-forest-900)}
+.mobile-nav .mn-cta{display:grid;gap:.6rem;margin-bottom:1rem}
+.mobile-nav .mn-cta .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1rem;font-weight:600;font-size:.95rem}
+/* Footer call to action */
+.ft-cta{display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2.5rem;flex-wrap:wrap;padding:0 0 2.75rem;margin-bottom:3rem;border-bottom:1px solid rgba(247,244,237,.12)}
+.ft-cta .small-caps{color:var(--wg-gold)}
+.ft-cta h2{color:var(--wg-ivory);font-size:clamp(1.35rem,2.4vw,1.75rem);margin:.4rem 0 .3rem}
+.ft-cta p{margin:0;color:rgba(247,244,237,.7)}
+.ft-cta-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.ft-cta-actions .btn{padding:.7rem 1.2rem;font-size:.92rem}
+.sf-footer a.btn-join,.sf-footer a.btn-join:hover{color:var(--wg-forest-900)}
+.sf-footer a.btn-team-light{color:var(--wg-ivory)}
+.sf-footer a.btn-team-light:hover{color:var(--wg-forest-900)}
+@media (max-width:575.98px){.ft-cta-actions,.ft-cta-actions .btn{width:100%}}
+/* Portal sidebar: wish list buttons */
+.vp-cta{display:grid;gap:.45rem;margin:.25rem 1rem .5rem}
+.vp-cta-btn{display:flex;align-items:center;gap:.7rem;padding:.6rem .85rem;border-radius:var(--radius);font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;transition:background .25s,border-color .25s,color .25s}
+.vp-cta-btn>i:first-child{font-size:1.02rem;width:20px;text-align:center;flex:none}
+.vp-cta-btn span{overflow:hidden;text-overflow:ellipsis}
+.vp-cta-btn .ext{margin-left:auto;font-size:.7rem;opacity:.7;flex:none}
+.vp-cta-btn.join{background:var(--wg-gold);color:var(--wg-forest-900);border:1px solid var(--wg-gold)}
+.vp-cta-btn.join:hover{background:#C8AB74;border-color:#C8AB74;color:var(--wg-forest-900)}
+.vp-cta-btn.team{background:transparent;color:var(--wg-ivory);border:1px solid rgba(247,244,237,.28)}
+.vp-cta-btn.team:hover{border-color:var(--wg-gold);color:#fff;background:rgba(247,244,237,.05)}
+.vp-cta-btn:focus-visible{outline:2px solid #1F7A5A;outline-offset:2px}
+body.sb-collapsed .vp-cta{margin:.25rem .6rem .5rem}
+body.sb-collapsed .vp-cta-btn{justify-content:center;padding:.6rem 0}
+body.sb-collapsed .vp-cta-btn span,body.sb-collapsed .vp-cta-btn .ext{display:none}
+/* Contact the WeGaat team page (demo) */
+.team-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.team-topic{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;border:1px solid var(--wg-stone-2);border-radius:var(--radius);color:var(--wg-ink);background:#fff;font-weight:600;font-size:.92rem;transition:border-color .2s,box-shadow .2s}
+.team-topic>i:first-child{color:var(--wg-forest);font-size:1.1rem}
+.team-topic .ext{margin-left:auto;font-size:.72rem;color:var(--wg-grey)}
+.team-topic:hover{border-color:#1F7A5A;box-shadow:0 0 0 1px #1F7A5A inset;color:var(--wg-ink)}
+@media (max-width:575.98px){.team-topics{grid-template-columns:1fr}}
 .footer-btn{background:none;border:0;padding:0;color:rgba(247,244,237,.7);font-size:inherit}
 .footer-btn:hover{color:var(--wg-gold)}
 .footer-bottom{border-top:1px solid rgba(247,244,237,.12);margin-top:3.5rem;padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
@@ -902,6 +958,8 @@ body.sb-collapsed .vp-nav-label{height:.75rem;padding:0}
 
 /* ---------- 13. RESPONSIVE BREAKPOINTS ---------- */
 @media (max-width:1499.98px){
+  .btn-team .nl-long{display:none}.btn-team .nl-short{display:inline}
+  .btn-join,.btn-team{padding:.45rem .75rem;font-size:.82rem}
   .sf-nav-link{padding:.5rem .5rem;font-size:.86rem}
   .sf-nav-link::after{left:.5rem;right:.5rem}
   .sf-actions .sf-icon-link{padding:.5rem .4rem;font-size:.86rem}
@@ -910,6 +968,7 @@ body.sb-collapsed .vp-nav-label{height:.75rem;padding:0}
 @media (max-width:1199.98px){
   .row.g-5,.row.gx-5{--bs-gutter-x:1.5rem}
   .sf-nav,.sf-actions .hide-lg{display:none!important}
+  .btn-team .nl-long{display:none}.btn-team .nl-short{display:inline}
   .nav-toggle{display:inline-grid;place-items:center}
   .sf-actions{margin-left:auto}
   .hero-search{grid-template-columns:1fr 1fr 1fr}
@@ -1445,6 +1504,10 @@ body.sb-collapsed .demo-tag.sb{display:none}
 /* Typeface. Arial everywhere for text, numbers, form controls, code, tables, charts */
 html,body,h1,h2,h3,h4,h5,h6,p,a,span,div,li,td,th,label,small,strong,em,b,i:not(.bi),dt,dd,
 input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-select,.font-display{font-family:var(--font-sans)}
+@media (max-width:767.98px){.sf-actions .hide-md{display:none!important}}
+@media (max-width:420px){.sf-actions .btn-join{padding:.45rem .6rem;font-size:.78rem}.sf-actions .btn-join i{display:none}.sf-actions{gap:.25rem}}
+@media (max-width:420px){#sfHeader>.container-wg{gap:.5rem!important}}
+@media (max-width:374.98px){.sf-actions a[href="#/saved"]{display:none}#sfHeader .brand-mark{width:30px;height:30px}#sfHeader .brand-word{font-size:1.3rem}#sfHeader .brand{gap:.45rem}}
 </style>
 </head>
 <body>
@@ -1472,11 +1535,21 @@ input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-s
           <li><a class="sf-nav-link" data-nav="condos" href="#/condominiums">Condominiums</a></li>
           <li><a class="sf-nav-link" data-nav="homes" href="#/homes">Homes</a></li>
           <li><a class="sf-nav-link" data-nav="developments" href="#/developments">Developments</a></li>
-          <li><a class="sf-nav-link" data-nav="videos" href="#/videos">Videos</a></li>
-          <li><a class="sf-nav-link" data-nav="sellers" href="#/sellers"><span class="nl-long">Developers & Vendors</span><span class="nl-short">Sellers</span></a></li>
-          <li><a class="sf-nav-link" data-nav="builders" href="#/builders"><span class="nl-long">Construction Companies</span><span class="nl-short">Builders</span></a></li>
-          <li><a class="sf-nav-link" data-nav="locations" href="#/locations">Locations</a></li>
-          <li><a class="sf-nav-link" data-nav="about" href="#/about">About</a></li>
+          <li class="dropdown sf-dd">
+            <button class="sf-nav-link dd-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-nav-group="sellers builders">Companies<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu sf-dd-menu">
+              <li><a class="dropdown-item" data-nav="sellers" href="#/sellers"><i class="bi bi-house-door" aria-hidden="true"></i><span><strong>Developers & Vendors</strong><small>Who builds and sells homes</small></span></a></li>
+              <li><a class="dropdown-item" data-nav="builders" href="#/builders"><i class="bi bi-cone-striped" aria-hidden="true"></i><span><strong>Construction Companies</strong><small>Builders, renovation, design and build</small></span></a></li>
+            </ul>
+          </li>
+          <li class="dropdown sf-dd">
+            <button class="sf-nav-link dd-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-nav-group="videos locations about contact">Explore<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu sf-dd-menu">
+              <li><a class="dropdown-item" data-nav="videos" href="#/videos"><i class="bi bi-play-btn" aria-hidden="true"></i><span><strong>Video tours</strong><small>Walk through homes and projects</small></span></a></li>
+              <li><a class="dropdown-item" data-nav="locations" href="#/locations"><i class="bi bi-geo-alt" aria-hidden="true"></i><span><strong>Locations</strong><small>Neighbourhoods and areas</small></span></a></li>
+              <li><a class="dropdown-item" data-nav="about" href="#/about"><i class="bi bi-info-circle" aria-hidden="true"></i><span><strong>About WeGaat</strong><small>Who we are and how it works</small></span></a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
       <div class="sf-actions">
@@ -1484,8 +1557,15 @@ input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-s
           <i class="bi bi-heart"></i><span class="visually-hidden">Saved</span>
           <span class="count-dot" id="savedCount" hidden>0</span>
         </a>
-        <a href="#/vendor/login" class="sf-icon-link hide-lg"><i class="bi bi-person"></i><span>Sign In</span></a>
-        <a href="#/vendor/register" class="btn btn-list hide-lg">List with WeGaat</a>
+        <div class="dropdown hide-lg">
+          <button class="sf-icon-link" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person" aria-hidden="true"></i><span id="sfVendorLabel">Sign In</span><i class="bi bi-chevron-down dd-chev" aria-hidden="true"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end sf-dd-menu">
+            <li><a class="dropdown-item" href="#/vendor/login"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span><strong id="sfVendorItem">Vendor sign in</strong><small>Open the demo vendor portal</small></span></a></li>
+            <li><a class="dropdown-item" href="#/vendor/register"><i class="bi bi-building-add" aria-hidden="true"></i><span><strong>List with WeGaat</strong><small>Create a demo workspace</small></span></a></li>
+          </ul>
+        </div>
+        <a href="#" class="btn btn-team hide-md" data-contact-team="" target="_blank" rel="noopener"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span class="nl-long">Contact WeGaat team</span><span class="nl-short">Contact team</span></a>
+        <a href="#" class="btn btn-join" data-subscribe="" target="_blank" rel="noopener"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Join wish list</span></a>
         <button class="nav-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open menu"><i class="bi bi-list"></i></button>
       </div>
     </div>
@@ -1498,6 +1578,10 @@ input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-s
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
+      <div class="mn-cta">
+        <a class="btn btn-join" data-subscribe="" target="_blank" rel="noopener" href="#"><i class="bi bi-person-plus" aria-hidden="true"></i>Join wish list</a>
+        <a class="btn btn-outline-wg" data-contact-team="" target="_blank" rel="noopener" href="#"><i class="bi bi-chat-left-text" aria-hidden="true"></i>Contact WeGaat team</a>
+      </div>
       <nav aria-label="Mobile">
         <a class="m-link" href="#/">Home</a>
         <a class="m-link" href="#/condominiums">Condominiums</a>
@@ -1509,7 +1593,6 @@ input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-s
         <a class="m-link" href="#/locations">Locations</a>
         <a class="m-link" href="#/about">About WeGaat</a>
         <a class="m-link" href="#/saved">Saved Properties <i class="bi bi-heart"></i></a>
-        <a class="m-link" href="#/contact">Contact</a>
       </nav>
       <div class="mt-auto pt-4 d-grid gap-2">
         <a href="#/vendor/login" class="btn btn-outline-wg"><i class="bi bi-person me-2"></i>Vendor Sign In</a>
@@ -1543,6 +1626,10 @@ input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-s
         <div class="brand-text"><span class="brand-word">We<span>G</span>aat</span><small>Vendor Portal</small></div>
       </div>
       <button class="vp-tenant" id="vpTenant" data-action="switch-tenant" title="Switch vendor account"></button>
+      <div class="vp-cta" id="vpCta">
+        <a class="vp-cta-btn join" data-subscribe="" target="_blank" rel="noopener" href="#" title="Join wish list"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Join wish list</span><i class="bi bi-box-arrow-up-right ext" aria-hidden="true"></i></a>
+        <a class="vp-cta-btn team" data-contact-team="" target="_blank" rel="noopener" href="#" title="Contact WeGaat team"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>Contact WeGaat team</span><i class="bi bi-box-arrow-up-right ext" aria-hidden="true"></i></a>
+      </div>
       <nav class="vp-nav" id="vpNav"></nav>
       <div class="vp-sb-foot">
         <a class="vp-link" id="sbStorefront" href="#/" title="View your storefront"><i class="bi bi-shop-window"></i><span>View Storefront</span></a>
@@ -1653,8 +1740,9 @@ input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-s
    ===================================================================== */
 const CONFIG = {
   /* Wish list (the Next.js app in the wishlist folder). After deploying it to Vercel,
-     replace this with your address, for example 'https://your-project.vercel.app/join'. */
-  subscribeUrl: 'https://www.wegaat.com/join',
+     replace this with your address, for example 'https://your-project.vercel.app'.
+     "Join wish list" opens /join and "Contact WeGaat team" opens /contact on that site. */
+  wishlistUrl: 'http://localhost:3000',
   storageKey: 'wegaat.prototype.db.v3',
   repKey: 'wegaat.prototype.rep.v1',
   onboardingKey: 'wegaat.prototype.onboarding.v1',
@@ -1897,7 +1985,14 @@ const IMG = {
 };
 const U = key => 'u:' + (IMG[key] || key);
 /* Link to the real wish list, opened from the demo. type: developer | vendor | construction */
-const subscribeHref = type => CONFIG.subscribeUrl + '?' + new URLSearchParams({ ...(type ? { type } : {}), ref: 'demo' }).toString();
+const wishlistBase = () => CONFIG.wishlistUrl.replace(/\/+$/, '');
+const subscribeHref = type => wishlistBase() + '/join?' + new URLSearchParams({ ...(type ? { type } : {}), ref: 'demo' }).toString();
+/* "Contact WeGaat team": the real contact form on the wish list site. topic: joining | pricing | walkthrough | partnership | support | other */
+const contactTeamHref = topic => wishlistBase() + '/contact?' + new URLSearchParams({ ...(topic ? { topic } : {}), ref: 'demo' }).toString();
+const TEAM_TOPICS = [
+  ['joining', 'bi-door-open', 'Joining WeGaat'], ['pricing', 'bi-tag', 'Pricing and plans'], ['walkthrough', 'bi-easel', 'A guided walkthrough'],
+  ['partnership', 'bi-briefcase', 'Partnership or investment'], ['support', 'bi-life-preserver', 'Help with the demo'], ['other', 'bi-chat-dots', 'Something else']
+];
 const SUBSCRIBE_TYPES = [
   ['developer', 'bi-buildings', 'Property developer', 'Condominiums, estates and off-plan projects.'],
   ['vendor', 'bi-house-door', 'Vendor or agency', 'Homes, apartments and land you sell or let.'],
@@ -3716,6 +3811,10 @@ const SF = {
   },
   renderFooter() {
     $('#sfFooter').innerHTML = `<div class="container-wg">
+      <div class="ft-cta">
+        <div class="ft-cta-text"><span class="small-caps">The real WeGaat</span><h2>Ready to put your business on WeGaat?</h2><p>Join the wish list, or ask the team anything first.</p></div>
+        <div class="ft-cta-actions"><a class="btn btn-join" href="${subscribeHref()}" target="_blank" rel="noopener" data-subscribe=""><i class="bi bi-person-plus" aria-hidden="true"></i>Join wish list</a><a class="btn btn-team-light" href="${contactTeamHref()}" target="_blank" rel="noopener" data-contact-team=""><i class="bi bi-chat-left-text" aria-hidden="true"></i>Contact WeGaat team</a></div>
+      </div>
       <div class="row g-5">
         <div class="col-lg-4">
           <span class="brand-word">We<span>G</span>aat</span>
@@ -3729,7 +3828,7 @@ const SF = {
         <div class="col-6 col-lg-2"><h6>Construction</h6><ul>${Market.builders().map(v => `<li><a href="#/company/${v.id}">${esc(v.businessName)}</a></li>`).join('')}<li><a href="#/builders">All companies</a></li></ul></div>
         <div class="col-6 col-lg-2"><h6>Locations</h6><ul>${CONFIG.locations.slice(0, 6).map(l => `<li><a href="#/properties?location=${l.id}">${esc(l.name)}</a></li>`).join('')}</ul></div>
       </div>
-      <div class="row g-4 mt-2"><div class="col-lg-8 offset-lg-4"><div class="d-flex flex-wrap gap-4 small"><a href="${subscribeHref()}" target="_blank" rel="noopener" data-subscribe="">Request to subscribe</a><a href="#/vendor/register">List your business</a><a href="#/vendor/login">Vendor sign in</a><a href="#/about">About WeGaat</a><a href="#/contact">Contact</a><a href="#/legal/privacy">Privacy Policy</a><a href="#/legal/terms">Terms and Conditions</a><a href="#/videos">Video tours</a><a href="#/legal/demo-terms">Demo Account Terms</a><button class="footer-btn" data-action="reset-demo">Reset demo data</button></div></div></div>
+      <div class="row g-4 mt-2"><div class="col-lg-8 offset-lg-4"><div class="d-flex flex-wrap gap-4 small"><a href="${subscribeHref()}" target="_blank" rel="noopener" data-subscribe="">Join wish list</a><a href="${contactTeamHref()}" target="_blank" rel="noopener" data-contact-team="">Contact WeGaat team</a><a href="#/vendor/register">List your business</a><a href="#/vendor/login">Vendor sign in</a><a href="#/about">About WeGaat</a><a href="#/legal/privacy">Privacy Policy</a><a href="#/legal/terms">Terms and Conditions</a><a href="#/videos">Video tours</a><a href="#/legal/demo-terms">Demo Account Terms</a><button class="footer-btn" data-action="reset-demo">Reset demo data</button></div></div></div>
       <div class="footer-bottom"><span>© ${new Date().getFullYear()} WeGaat, interactive prototype. All businesses, listings and people shown are fictional.</span><span>Market: ${esc(CONFIG.market.name)} · Prices in ${CONFIG.market.currency}</span></div>
     </div>`;
   },
@@ -4718,30 +4817,21 @@ const SFViews = {
 
   /* ---------------- CONTACT ---------------- */
   contact: {
-    area: 'store', nav: 'contact', title: 'Contact',
+    area: 'store', nav: 'contact', title: 'Contact the WeGaat team',
     render() {
-      const b = SF.buyer();
-      return `<section class="page-head"><div class="container-wg">${SF.crumbs([['Home', '#/'], ['Contact']])}<h1>Contact WeGaat</h1><p class="lead-wg mb-0">Questions about the marketplace, partnerships or listing your business? We would love to hear from you.</p></div></section>
-        <section class="section-tight"><div class="container-wg"><div class="row g-5">
-          <div class="col-lg-7"><div class="action-panel" id="contactWrap"><form id="contactForm" class="row g-3" novalidate>
-            ${Forms.field({ name: 'name', label: 'Full name', required: true, value: b.name, col: 'col-md-6' })}
-            ${Forms.field({ name: 'email', label: 'Email', type: 'email', required: true, value: b.email, col: 'col-md-6' })}
-            ${Forms.field({ name: 'phone', label: 'Phone', type: 'tel', attrs: 'data-rule="phone"', value: b.phone, optional: true, col: 'col-md-6' })}
-            ${Forms.field({ name: 'topic', label: 'Topic', type: 'select', required: true, options: [['', 'Select a topic'], 'Buying a property', 'Listing a development', 'Listing a construction company', 'Partnerships & investment', 'Press', 'Something else'], col: 'col-md-6' })}
-            ${Forms.field({ name: 'message', label: 'Message', type: 'textarea', required: true, attrs: 'minlength="15"', rows: 5 })}
-            <div class="col-12"><button class="btn btn-wg" type="submit">Send message</button></div></form></div></div>
-          <div class="col-lg-5"><h2 class="h3 font-display fw-normal">WeGaat (demonstration)</h2><ul class="list-unstyled text-grey mt-3"><li class="mb-2"><i class="bi bi-geo-alt me-2 text-gold"></i>Marketplace HQ, ${esc(CONFIG.market.name)}</li><li class="mb-2"><i class="bi bi-envelope me-2 text-gold"></i>hello@wegaat.example</li><li class="mb-2"><i class="bi bi-clock me-2 text-gold"></i>Mon–Fri, 08:30–17:30</li></ul>
-            <div class="new-co-note mt-4"><i class="bi bi-building-add fs-4 text-sage"></i><div><strong>Are you a developer or builder?</strong><p class="small text-grey mb-2">Create a vendor workspace in under a minute.</p><a class="btn-line" href="#/vendor/register">List with WeGaat</a></div></div></div>
+      return `<section class="page-head"><div class="container-wg">${SF.crumbs([['Home', '#/'], ['Contact the WeGaat team']])}<h1>Contact the WeGaat team</h1><p class="lead-wg mb-0">Questions about joining, pricing, a guided walkthrough or a partnership? Send the team a message.</p></div></section>
+        <section class="section-tight"><div class="container-wg"><div class="row g-4 g-lg-5">
+          <div class="col-lg-7"><div class="action-panel team-panel">
+            <h2 class="h4 mb-2">What would you like to talk about?</h2>
+            <p class="text-grey small mb-3">Pick a topic to open the contact form with it already chosen. The form is on the WeGaat wish list site and opens in a new tab. It is real: your message goes to the WeGaat team.</p>
+            <div class="team-topics">${TEAM_TOPICS.map(([t, icon, label]) => `<a class="team-topic" href="${contactTeamHref(t)}" target="_blank" rel="noopener" data-contact-team="${t}"><i class="bi ${icon}" aria-hidden="true"></i><span>${label}</span><i class="bi bi-box-arrow-up-right ext" aria-hidden="true"></i></a>`).join('')}</div>
+            <a class="btn btn-wg mt-4" href="${contactTeamHref()}" target="_blank" rel="noopener" data-contact-team=""><i class="bi bi-chat-left-text me-2" aria-hidden="true"></i>Contact WeGaat team</a>
+          </div></div>
+          <div class="col-lg-5">
+            <div class="sub-card mb-3"><div class="sc-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></div><div class="sc-body"><h3>Ready to join?</h3><p>Join the wish list as a developer, vendor or construction company and the team will contact you to set up your storefront.</p><div class="sc-actions"><a class="btn btn-sm btn-wg" href="${subscribeHref()}" target="_blank" rel="noopener" data-subscribe="">Join wish list</a></div></div></div>
+            <div class="new-co-note"><i class="bi bi-building-add fs-4 text-sage"></i><div><strong>Want to try it first?</strong><p class="small text-grey mb-2">Create a demo vendor workspace in under a minute.</p><a class="btn-line" href="#/vendor/register">List with WeGaat (demo)</a></div></div>
+          </div>
         </div></div></section>`;
-    },
-    mount() {
-      $('#contactForm').addEventListener('submit', async e => {
-        e.preventDefault(); if (!Forms.validate(e.target)) return;
-        const d = Forms.data(e.target), btn = e.submitter; UI.busy(btn);
-        await UI.later(() => { DB.data.messages.unshift({ id: uid('msg'), ...d, createdAt: new Date().toISOString() }); DB.save(); });
-        $('#contactWrap').innerHTML = `<div class="success-state"><div class="ss-icon"><i class="bi bi-check2"></i></div><h3>Message received</h3><p class="text-grey">Thank you, ${esc(d.name.split(' ')[0])}. The WeGaat team will reply to ${esc(d.email)}.</p><a class="btn btn-outline-wg mt-2" href="#/">Back to home</a></div>`;
-        UI.toast('Your message has been sent.', { title: 'Thank you' });
-      });
     }
   },
 
@@ -4862,6 +4952,8 @@ const Portal = {
       if (!items.length) return '';
       return `<div class="vp-nav-label">${g.label}</div>` + items.map(i => { const n = i.badge ? i.badge() : 0; return `<a class="vp-link ${view.id === i.id ? 'active' : ''}" href="#/vendor/${i.id}" title="${i.text}" ${view.id === i.id ? 'aria-current="page"' : ''}><i class="bi ${i.icon}"></i><span>${i.text}</span>${n ? `<span class="badge-count" aria-label="${n} new">${n}</span>` : ''}</a>`; }).join('');
     }).join('');
+    const join = $('#vpCta .join'); if (join) join.href = subscribeHref(Portal.wishType(v));
+    const team = $('#vpCta .team'); if (team) team.href = contactTeamHref();
     const me = Auth.member();
     ['#sbStorefront', '#tbStorefront'].forEach(s => { const a = $(s); if (a) a.setAttribute('href', `#/company/${v.id}`); });
     $('#userChip').innerHTML = `<img src="${esc(me ? Team.photo(me, 96) : Gen.avatar(v.contactPerson || v.businessName))}" alt="" style="object-fit:cover;border-radius:50%"><span class="uc-text text-start lh-sm"><strong class="d-block" style="font-size:.84rem">${esc(me ? me.name : (v.contactPerson || 'Account owner'))}</strong><span class="text-grey" style="font-size:.72rem">${esc(me && me.role !== 'owner' ? `${Team.roleLabel(me)} · ${v.businessName}` : v.businessName)}</span></span><i class="bi bi-chevron-down small uc-text"></i>`;
@@ -4914,8 +5006,9 @@ const Portal = {
   unitLabel: id => { const u = DB.get('units', id); return u ? u.unitNumber : ''; },
   serviceName: id => (DB.get('services', id) || {}).title || '',
   refreshView() { const { path, query } = Router.parse(); Router.resolve(); },
+  wishType: v => (v.vendorType === 'construction' ? 'construction' : v.vendorType === 'agent' ? 'vendor' : 'developer'),
   subscribeCard(v) {
-    const mine = v.vendorType === 'construction' ? 'construction' : v.vendorType === 'agent' ? 'vendor' : 'developer';
+    const mine = Portal.wishType(v);
     const order = [mine, ...['developer', 'vendor', 'construction'].filter(t => t !== mine)];
     const label = { developer: 'Developer', vendor: 'Vendor', construction: 'Construction company' };
     return `<div class="sub-card mb-3"><div class="sc-icon"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i></div>
@@ -6198,8 +6291,13 @@ const App = {
       Team.suppressed = false;
       const vb = view.vendorOf ? SF.repBanner(view.vendorOf(params)) : '';
       $('#sfMain').innerHTML = `${vb}<div class="view-enter">${view.render(params, query, path)}</div>`;
-      $$('.sf-nav-link').forEach(a => { const on = a.dataset.nav === view.nav; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-      const signIn = $('.sf-actions a[href="#/vendor/login"] span'); if (signIn) signIn.textContent = Auth.vendor() ? 'Vendor Portal' : 'Sign In';
+      $$('#sfNav [data-nav], #sfNav [data-nav-group]').forEach(a => {
+        const on = a.dataset.nav !== undefined ? a.dataset.nav === view.nav : a.dataset.navGroup.split(' ').includes(view.nav);
+        a.classList.toggle('active', on);
+        if (a.tagName === 'A') on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      });
+      const signIn = $('#sfVendorLabel'); if (signIn) signIn.textContent = Auth.vendor() ? 'Vendor Portal' : 'Sign In';
+      const signItem = $('#sfVendorItem'); if (signItem) signItem.textContent = Auth.vendor() ? 'Open your vendor portal' : 'Vendor sign in';
     }
     this.current = view;
     if (view.mount) view.mount(params, query, path);
@@ -6221,7 +6319,7 @@ const App = {
 
   init() {
     if (window.Chart) Chart.defaults.font.family = 'Arial, Liberation Sans, Arimo, Helvetica, sans-serif'; /* typeface: Arial everywhere, charts included */
-    DB.load(); Auth.load(); Team.clearRef(); $$('.demo-ribbon [data-subscribe]').forEach(x => { x.href = subscribeHref(x.dataset.subscribe); }); /* salesperson attribution is not remembered between visits */
+    DB.load(); Auth.load(); Team.clearRef(); $$('[data-subscribe]').forEach(x => { x.href = subscribeHref(x.dataset.subscribe); }); $$('[data-contact-team]').forEach(x => { x.href = contactTeamHref(x.dataset.contactTeam); }); /* salesperson attribution is not remembered between visits */
     if (Auth.session && !Auth.vendor()) Auth.signOut();
     if (Prefs.get('sbCollapsed', false)) document.body.classList.add('sb-collapsed');
     SF.renderFooter();

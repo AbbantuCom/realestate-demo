@@ -6,13 +6,16 @@ A landing page and sign-up form for developers, vendors and construction compani
 - emailed to you through Resend;
 - listed on a private dashboard at `/admin`.
 
+It also has a **Contact the WeGaat team** page. Messages sent from it are saved, emailed to you, and listed in the dashboard's **Messages** tab.
+
 Built with Next.js 16 and Bootstrap 5. Every page uses Arial.
 
 | Page | What it is |
 |---|---|
 | `/` | The landing page |
 | `/join` | The form. `?type=developer`, `?type=vendor` or `?type=construction` picks the business type, and `&ref=demo` marks visitors who came from the demo. |
-| `/admin` | Your dashboard (password protected) |
+| `/contact` | Contact the WeGaat team. `?topic=joining`, `pricing`, `walkthrough`, `partnership`, `support` or `other` picks the topic, and `&ref=demo` marks visitors from the demo. |
+| `/admin` | Your dashboard (password protected). `/admin?tab=messages` opens the Messages tab. |
 
 ## Run it on your computer
 
@@ -30,15 +33,16 @@ To get email alerts locally, fill in `RESEND_API_KEY` and `NOTIFY_EMAIL` in `.en
 
 | Name | What it is |
 |---|---|
-| `MONGODB_CONNECTION_STRING` | Your MongoDB connection string, pasted as Atlas gives it. Required. Sign-ups are stored in a `wishlist` collection, in the database named in the string, or `wegaat` if it names none. |
+| `MONGODB_CONNECTION_STRING` | Your MongoDB connection string, pasted as Atlas gives it. Required. Sign-ups are stored in a `wishlist` collection and contact messages in a `messages` collection, in the database named in the string, or `wegaat` if it names none. |
 | `RESEND_API_KEY` | Your Resend API key. |
-| `NOTIFY_EMAIL` | **The address that receives "someone wants to join" emails.** Separate several addresses with commas. |
+| `NOTIFY_EMAIL` | **The address that receives "someone wants to join" and "new message" emails.** Separate several addresses with commas. |
 | `RESEND_FROM` | The sender. Keep `WeGaat Wish List <onboarding@resend.dev>` until you verify a domain in Resend. |
 | `SEND_CONFIRMATION` | `true` also sends each applicant a "you are on the list" email. This needs a verified domain. |
 | `ADMIN_PASSWORD` | The setup password for `/admin`. Use it to sign in the first time, then set your own password from the dashboard. |
 | `ADMIN_SESSION_SECRET` | A random string that signs the dashboard cookie (`openssl rand -base64 32`). |
 | `SITE_URL` | This site's public address. It is used for the "Open dashboard" button in the alert email. |
 | `NEXT_PUBLIC_DEMO_URL` | Optional. Where the "View the demo" links point. Leave empty to hide them. |
+| `CONTACT_EMAIL`, `CONTACT_PHONE`, `CONTACT_WHATSAPP`, `CONTACT_HOURS` | Optional. The team's own email, phone, WhatsApp number and opening hours, shown on the contact page. Each one that is empty is hidden. |
 
 The full list with examples is in `.env.example`.
 
@@ -78,6 +82,8 @@ You can:
 - email, call or WhatsApp anyone in one click;
 - set a status: New, Contacted, Setting up, Live or Not a fit;
 - write private notes, export everything to CSV, or delete an entry.
+
+The **Messages** tab lists everything sent with "Contact the WeGaat team": topic, message, and how the person wants a reply. Reply by email, phone or WhatsApp in one click, set a status (New, Replied or Closed), add notes, export to CSV or delete. The tab shows how many messages are new.
 
 ## How sign-ups are handled
 

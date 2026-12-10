@@ -15,6 +15,7 @@ export default function SiteFooter({ demoUrl = '' }) {
             <Link href="/join?type=developer">Developers</Link>
             <Link href="/join?type=vendor">Vendors</Link>
             <Link href="/join?type=construction">Construction companies</Link>
+            <Link href="/contact">Contact the WeGaat team</Link>
             {demoUrl ? (
               <a href={demoUrl} target="_blank" rel="noopener">
                 The demo

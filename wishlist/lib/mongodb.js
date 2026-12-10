@@ -22,6 +22,7 @@ export async function getDb() {
       const col = db.collection('wishlist');
       await col.createIndex({ email: 1 }, { unique: true });
       await col.createIndex({ createdAt: -1 });
+      await db.collection('messages').createIndex({ createdAt: -1 });
       return db;
     }).catch(err => {
       g._wishlistMongo = null; // allow a retry on the next request
@@ -34,6 +35,11 @@ export async function getDb() {
 // Wish list sign-ups.
 export async function getCollection() {
   return (await getDb()).collection('wishlist');
+}
+
+// Messages sent with the "Contact the WeGaat team" form.
+export async function getMessages() {
+  return (await getDb()).collection('messages');
 }
 
 // Dashboard settings, such as the admin password hash.

@@ -1,5 +1,5 @@
 import 'server-only';
-import { typeLabel, CONTACT_METHODS, telDigits, waDigits } from './fields';
+import { typeLabel, topicLabel, CONTACT_METHODS, telDigits, waDigits } from './fields';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const siteUrl = () => (process.env.SITE_URL || '').replace(/\/$/, '');
@@ -92,4 +92,45 @@ export async function confirmToApplicant(entry) {
     </td></tr></table></td></tr></table></body></html>`;
   const text = `Hello ${first},\n\nThank you for adding ${entry.companyName} to the WeGaat wish list. A member of our team will contact you to set up your storefront and answer your questions.\n\nThe WeGaat team`;
   return sendEmail({ to: [entry.email], subject, html, text });
+}
+
+/** Tells the team about a message from the "Contact the WeGaat team" form. */
+export async function notifyMessage(msg) {
+  const to = (process.env.NOTIFY_EMAIL || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (!to.length) return { ok: false, skipped: 'NOTIFY_EMAIL is not set' };
+  const method = (CONTACT_METHODS.find(c => c.value === msg.contactMethod) || {}).label || msg.contactMethod;
+  const admin = siteUrl() ? `${siteUrl()}/admin?tab=messages` : '';
+  const list = [
+    ['Topic', topicLabel(msg.topic)],
+    ['From', msg.company ? `${msg.name}, ${msg.company}` : msg.name],
+    ['They are', msg.senderRole],
+    ['Email', msg.email],
+    ['Phone', msg.phone],
+    ['Reply by', method],
+    ['Came from', msg.source === 'demo' ? 'The WeGaat demo' : 'The wish list website'],
+  ].filter(([, v]) => v);
+  const subject = `Message for the WeGaat team: ${topicLabel(msg.topic)} from ${msg.name}`;
+  const wa = msg.phone ? waDigits(msg.phone) : '';
+  const btn = (href, label, dark) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 18px;border-radius:6px;font-weight:bold;text-decoration:none;font-size:14px;${dark ? 'background:#173D36;color:#ffffff' : 'background:#ffffff;color:#173D36;border:1px solid #173D36'}">${esc(label)}</a>`;
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif;color:#1d2521">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ea;padding:24px 12px"><tr><td align="center">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e3ddd0">
+    <tr><td style="background:#173D36;padding:22px 28px;color:#ffffff">
+      <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B89A62;font-weight:bold">Contact the WeGaat team</div>
+      <div style="font-size:22px;font-weight:bold;margin-top:6px">${esc(msg.name)} sent a message</div>
+      <div style="font-size:14px;margin-top:4px;color:#cfe0d8">${esc(topicLabel(msg.topic))}</div>
+    </td></tr>
+    <tr><td style="padding:22px 28px 4px"><div style="background:#faf8f3;border-left:3px solid #1f7a5a;padding:14px 16px;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(msg.message)}</div></td></tr>
+    <tr><td style="padding:16px 28px 6px">
+      ${btn(`mailto:${msg.email}?subject=${encodeURIComponent('Re: your message to WeGaat')}`, 'Reply by email', true)}${msg.phone ? btn(`tel:${telDigits(msg.phone)}`, 'Call') : ''}${wa ? btn(`https://wa.me/${wa}`, 'WhatsApp') : ''}${admin ? btn(admin, 'Open dashboard') : ''}
+    </td></tr>
+    <tr><td style="padding:6px 28px 24px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.5">
+        ${list.map(([k, v]) => `<tr><td style="padding:8px 12px 8px 0;border-bottom:1px solid #eee8dc;color:#6b746f;width:38%;vertical-align:top">${esc(k)}</td><td style="padding:8px 0;border-bottom:1px solid #eee8dc;vertical-align:top">${esc(v)}</td></tr>`).join('')}
+      </table>
+    </td></tr>
+    <tr><td style="padding:14px 28px;background:#faf8f3;font-size:12px;color:#6b746f">Sent by the WeGaat wish list. Reply to this email to answer ${esc(msg.name)} directly.</td></tr>
+  </table></td></tr></table></body></html>`;
+  const text = `${subject}\n\n${msg.message}\n\n${list.map(([k, v]) => `${k}: ${v}`).join('\n')}${admin ? `\n\nDashboard: ${admin}` : ''}`;
+  return sendEmail({ to, subject, html, text, replyTo: msg.email });
 }

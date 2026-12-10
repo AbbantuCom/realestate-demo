@@ -8,6 +8,7 @@ const LINKS = [
   ['/#features', 'What you get'],
   ['/#how', 'How it works'],
   ['/#faq', 'Questions'],
+  ['/contact', 'Contact'],
 ];
 
 export default function SiteHeader({ demoUrl = '', hideCta = false }) {

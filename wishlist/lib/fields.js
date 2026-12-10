@@ -204,3 +204,76 @@ export function validateNotes(v) {
   if (hasMarkup(value)) return { value, error: 'Write notes as plain text, without HTML or code.' };
   return { value, error: '' };
 }
+
+/* ---------- Contact the WeGaat team ---------- */
+
+export const CONTACT_TOPICS = [
+  { value: 'joining', label: 'Joining WeGaat', icon: 'bi-door-open' },
+  { value: 'pricing', label: 'Pricing and plans', icon: 'bi-tag' },
+  { value: 'walkthrough', label: 'A guided walkthrough', icon: 'bi-easel' },
+  { value: 'partnership', label: 'Partnership or investment', icon: 'bi-briefcase' },
+  { value: 'support', label: 'Help with the demo', icon: 'bi-life-preserver' },
+  { value: 'other', label: 'Something else', icon: 'bi-chat-dots' },
+];
+export const SENDER_ROLES = ['Property developer', 'Vendor or agency', 'Construction company', 'Buyer or renter', 'Investor', 'Media or press', 'Other'];
+export const MESSAGE_STATUSES = [
+  { value: 'new', label: 'New' },
+  { value: 'replied', label: 'Replied' },
+  { value: 'closed', label: 'Closed' },
+];
+export const CONTACT_LIMITS = { name: 100, company: 120, email: 160, phone: 40, message: 3000 };
+export const MESSAGE_MIN = 10;
+
+export const topicLabel = v => (CONTACT_TOPICS.find(t => t.value === v) || {}).label || v;
+export const messageStatusLabel = v => (MESSAGE_STATUSES.find(s => s.value === v) || {}).label || v;
+
+/** Same rules as the wish list form, for one contact message. Returns { data, errors }. */
+export function validateContact(raw = {}) {
+  const errors = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) raw = {};
+  const L = CONTACT_LIMITS;
+  const data = {
+    topic: oneOf(raw.topic, CONTACT_TOPICS.map(t => t.value)),
+    senderRole: oneOf(raw.senderRole, SENDER_ROLES),
+    name: cleanLine(raw.name),
+    company: cleanLine(raw.company),
+    email: cleanLine(raw.email).toLowerCase(),
+    phone: cleanLine(raw.phone),
+    contactMethod: oneOf(raw.contactMethod, CONTACT_METHODS.map(c => c.value)),
+    message: cleanText(raw.message),
+    consent: raw.consent === true || raw.consent === 'true' || raw.consent === 'on',
+  };
+
+  if (!data.topic) errors.topic = 'Choose what your message is about.';
+  if (!data.name) errors.name = 'Enter your name.';
+  else if (data.name.length > L.name) errors.name = `Please keep this under ${L.name} characters.`;
+  else if (hasMarkup(data.name) || !NAME_RE.test(data.name)) errors.name = 'Use letters, spaces and . , \' - ( ) only.';
+  else if (data.name.length < 2) errors.name = 'Enter your name.';
+
+  if (data.company) {
+    if (data.company.length > L.company) errors.company = `Please keep this under ${L.company} characters.`;
+    else if (hasMarkup(data.company) || CODE_SYMBOLS.test(data.company)) errors.company = 'Please use plain text. Symbols such as < > { } [ ] are not allowed.';
+    else if (/^[=+\-@]/.test(data.company)) errors.company = 'Please start with a letter or number.';
+    else if (!HAS_LETTER.test(data.company) || data.company.length < 2) errors.company = 'Enter your company name, or leave it empty.';
+  }
+
+  if (!data.email) errors.email = 'Enter your email address.';
+  else if (data.email.length > L.email || !EMAIL_RE.test(data.email)) errors.email = 'Enter a valid email address, for example name@company.com.';
+
+  if (!data.contactMethod) errors.contactMethod = 'Choose how we should reply.';
+  const needsPhone = data.contactMethod === 'phone' || data.contactMethod === 'whatsapp';
+  if (data.phone || needsPhone) {
+    const parts = data.phone.split(PHONE_SPLIT).filter(Boolean);
+    const good = parts.length >= 1 && parts.length <= 2 && parts.every(n => { const d = n.replace(/\D/g, ''); return PHONE_RE.test(n) && d.length >= 9 && d.length <= 15; });
+    if (!data.phone) errors.phone = `Enter your phone number so we can reply by ${data.contactMethod === 'whatsapp' ? 'WhatsApp' : 'phone'}.`;
+    else if (data.phone.length > L.phone || !good) errors.phone = 'Enter a phone number with country code, for example +256 700 123 456.';
+  }
+
+  if (!data.message) errors.message = 'Write your message.';
+  else if (data.message.length > L.message) errors.message = `Please keep your message under ${L.message} characters.`;
+  else if (hasMarkup(data.message)) errors.message = 'Please write your message as plain text, without HTML, code or links that start with javascript.';
+  else if (data.message.length < MESSAGE_MIN || !HAS_LETTER.test(data.message)) errors.message = 'Tell us a little more, so we can give you a useful answer.';
+
+  if (!data.consent) errors.consent = 'Please agree so we can reply to you.';
+  return { data, errors };
+}

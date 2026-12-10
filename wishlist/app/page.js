@@ -232,6 +232,15 @@ export default function Home() {
                 </details>
               ))}
             </div>
+            <div className="contact-box" id="contact">
+              <div>
+                <h3>Still have a question?</h3>
+                <p>Ask about pricing, a guided walkthrough or a partnership. A real person on the team will reply.</p>
+              </div>
+              <div className="actions">
+                <Link className="btn btn-wg" href="/contact">Contact the WeGaat team</Link>
+              </div>
+            </div>
           </div>
         </section>
 
