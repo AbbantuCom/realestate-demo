@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import PasswordInput from '@/components/PasswordInput';
 
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 export default function PasswordPanel({ open, onClose, onSaved, setupPassword, changedAt, minPassword }) {
   const [f, setF] = useState({ current: '', next: '', confirm: '' });
-  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState({ field: '', message: '' });
   const first = useRef(null);
@@ -14,7 +14,7 @@ export default function PasswordPanel({ open, onClose, onSaved, setupPassword, c
 
   useEffect(() => {
     if (!open) return;
-    setF({ current: '', next: '', confirm: '' }); setError({ field: '', message: '' }); setShow(false);
+    setF({ current: '', next: '', confirm: '' }); setError({ field: '', message: '' });
     setTimeout(() => first.current && first.current.focus(), 50);
     const onKey = ev => { if (ev.key === 'Escape') closeRef.current(); };
     window.addEventListener('keydown', onKey);
@@ -40,10 +40,9 @@ export default function PasswordPanel({ open, onClose, onSaved, setupPassword, c
   const field = (k, label, help, auto) => (
     <div className="mb-3">
       <label className="form-label" htmlFor={`pw-${k}`}>{label}</label>
-      <input
-        ref={k === 'current' ? first : null} id={`pw-${k}`} type={show ? 'text' : 'password'} autoComplete={auto}
-        className={`form-control${error.field === k ? ' is-invalid' : ''}`} value={f[k]} onChange={e => set(k, e.target.value)}
-        aria-invalid={error.field === k || undefined} aria-describedby={error.field === k ? 'pw-err' : undefined}
+      <PasswordInput
+        inputRef={k === 'current' ? first : null} id={`pw-${k}`} autoComplete={auto} value={f[k]} onChange={e => set(k, e.target.value)}
+        invalid={error.field === k} describedBy={error.field === k ? 'pw-err' : undefined}
       />
       {help ? <div className="small text-grey mt-1">{help}</div> : null}
       {error.field === k ? <div className="field-error" id="pw-err" role="alert"><i className="bi bi-exclamation-circle" aria-hidden="true" />{error.message}</div> : null}
@@ -67,10 +66,6 @@ export default function PasswordPanel({ open, onClose, onSaved, setupPassword, c
           {field('current', setupPassword ? 'Current password (the setup password)' : 'Current password', '', 'current-password')}
           {field('next', 'New password', `At least ${minPassword} characters. A short sentence is easy to remember and hard to guess.`, 'new-password')}
           {field('confirm', 'Type the new password again', '', 'new-password')}
-          <div className="form-check mb-3">
-            <input className="form-check-input" type="checkbox" id="pw-show" checked={show} onChange={e => setShow(e.target.checked)} />
-            <label className="form-check-label" htmlFor="pw-show">Show passwords</label>
-          </div>
           {error.message && !error.field ? <div className="alert-wg mb-3" role="alert">{error.message}</div> : null}
           <div className="notice"><i className="bi bi-info-circle" aria-hidden="true" /><span>After you save, the setup password stops working and other devices are signed out. If you forget this password, change ADMIN_PASSWORD in your settings and use the new value to sign in again.</span></div>
         </form>

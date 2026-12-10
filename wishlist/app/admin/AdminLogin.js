@@ -2,11 +2,11 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BrandMark } from '@/components/Brand';
+import PasswordInput from '@/components/PasswordInput';
 
 export default function AdminLogin({ configured }) {
   const router = useRouter();
   const [password, setPassword] = useState('');
-  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -31,11 +31,8 @@ export default function AdminLogin({ configured }) {
           <div className="notice mb-3"><i className="bi bi-info-circle" aria-hidden="true" /><span>Set ADMIN_PASSWORD in the environment variables, then restart or redeploy, to use the dashboard.</span></div>
         ) : null}
         <label className="form-label" htmlFor="password">Password</label>
-        <div className="input-group mb-3">
-          <input id="password" type={show ? 'text' : 'password'} className="form-control" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" autoFocus disabled={!configured} />
-          <button type="button" className="btn btn-line" onClick={() => setShow(s => !s)} aria-label={show ? 'Hide password' : 'Show password'} disabled={!configured}>
-            <i className={`bi ${show ? 'bi-eye-slash' : 'bi-eye'}`} aria-hidden="true" />
-          </button>
+        <div className="mb-3">
+          <PasswordInput id="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} disabled={!configured} autoFocus />
         </div>
         {error ? <div className="alert-wg mb-3" role="alert">{error}</div> : null}
         <button className="btn btn-wg w-100" type="submit" disabled={busy || !configured}>{busy ? 'Signing in' : 'Sign in'}</button>
