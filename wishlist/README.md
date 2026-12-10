@@ -92,3 +92,24 @@ You can:
 - **No markup or scripts:** HTML tags, `javascript:` links, inline event handlers and template code are refused. Hidden characters (zero-width and text-direction tricks) are removed. Names, phone numbers, emails and websites must match strict formats.
 - **Shown as text:** everything is displayed as plain text on the dashboard and in emails, so even stored markup cannot run. A Content Security Policy blocks scripts from anywhere else, and the CSV export defuses spreadsheet formulas.
 - **Request checks** (`lib/request.js`): API requests must come from this site, be JSON and be small, or they are refused. Sign-in, sign-up and password changes are rate limited, and a hidden spam-trap field drops bots.
+
+## Health check
+
+`GET /api/health`. Locally that is http://localhost:3000/api/health; online it is `https://YOUR-PROJECT.vercel.app/api/health`.
+
+- **What it checks:** it pings MongoDB and reads from the wish list collection. It answers **200** with `"status": "ok"` only when the database has replied to both.
+- **When something is wrong:** if MongoDB is down, unreachable, too slow (5 seconds) or not configured, it answers **503** with `"status": "error"`.
+- **What it returns:** timings (connect, ping, read) in milliseconds. It never returns connection details or anyone's data.
+- **Uptime monitors:** point UptimeRobot, Better Stack or Vercel's monitoring at this URL. `HEAD` requests are supported too.
+
+Healthy response:
+
+```json
+{
+  "service": "wegaat-wishlist",
+  "checkedAt": "2026-12-10T19:32:54.565Z",
+  "uptimeSeconds": 42,
+  "status": "ok",
+  "database": { "status": "up", "ping": "ok", "read": "ok", "connectMs": 0, "pingMs": 2, "readMs": 2, "responseMs": 4 }
+}
+```
