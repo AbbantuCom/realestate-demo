@@ -1,0 +1,35 @@
+/*
+  WeGaat brand tokens: "Own the dream. Find your peace."
+  The demo (realestate-demo/index.html) carries the same values in its :root block.
+  Change a colour in both places so the two sites stay one brand.
+*/
+:root {
+  --color-desire: #651F35;          /* Deep Garnet: primary actions, active states, highlights */
+  --color-desire-700: #521829;
+  --color-desire-100: #F4E6EA;
+  --color-sanctuary: #304C3E;       /* Sanctuary Green: secondary actions, trust, calm accents */
+  --color-sanctuary-700: #263D32;
+  --color-sanctuary-100: #E6EBE3;
+  --color-champagne: #C8A77D;       /* Muted Champagne: restrained decoration, accents on dark */
+  --color-champagne-600: #7E5F3A;   /* champagne dark enough for text on light surfaces */
+  --color-champagne-100: #F3EADC;
+  --color-sage: #A8B4A1;            /* Quiet Sage: calm supporting accents */
+  --color-sage-600: #7F8D78;
+  --color-sage-100: #EDF0EA;
+  --color-background: #F4EEE5;      /* Sanctuary Ivory */
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #FAF7F2;
+  --color-text: #302E2B;            /* Deep Charcoal */
+  --color-text-muted: #706B64;
+  --color-border: #E5DDD2;
+  --color-border-strong: #D8CDBE;
+  --color-danger: #A2432F;
+
+  /* next/font supplies --font-dm-serif and --font-manrope (see app/layout.js) */
+  --font-heading: var(--font-dm-serif), "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body: var(--font-manrope), "Manrope", Arial, "Liberation Sans", Helvetica, sans-serif;
+
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+}

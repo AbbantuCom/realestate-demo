@@ -1,6 +1,12 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.min.css';
+import { DM_Serif_Display, Manrope } from 'next/font/google';
+import './brand-tokens.css';
 import './globals.css';
+
+// Brand typefaces, downloaded at build time and served from this site (no request to Google from visitors).
+const heading = DM_Serif_Display({ weight: '400', style: ['normal', 'italic'], subsets: ['latin'], display: 'swap', variable: '--font-dm-serif' });
+const body = Manrope({ subsets: ['latin'], display: 'swap', variable: '--font-manrope' });
 
 const site = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
@@ -20,11 +26,11 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: '#173D36', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#651F35', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${heading.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

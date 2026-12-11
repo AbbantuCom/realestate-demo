@@ -6,7 +6,7 @@ import PasswordPanel from './PasswordPanel';
 import MessagesPanel from './MessagesPanel';
 import { BUSINESS_TYPES, STATUSES, CONTACT_METHODS, typeLabel, statusLabel, telDigits, waDigits } from '@/lib/fields';
 
-const STATUS_COLOR = { new: '#1f7a5a', contacted: '#b89a62', onboarding: '#3f6fb5', live: '#173d36', not_fit: '#a2432f' };
+const STATUS_COLOR = { new: '#651f35', contacted: '#7e5f3a', onboarding: '#3f6fb5', live: '#304c3e', not_fit: '#a2432f' };
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', year: 'numeric' });
 const fmtFull = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const waOf = e => waDigits(e.whatsappSame ? e.phone : e.whatsapp || e.phone);
@@ -300,7 +300,7 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
       />
 
       {toast ? (
-        <div role="status" style={{ position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)', background: '#0d221d', color: '#fff', padding: '12px 18px', borderRadius: 6, zIndex: 1060, fontSize: 14, boxShadow: '0 10px 30px rgba(0,0,0,.25)', maxWidth: 'calc(100% - 32px)' }}>{toast}</div>
+        <div role="status" style={{ position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)', background: '#302e2b', color: '#fff', padding: '12px 18px', borderRadius: 10, zIndex: 1060, fontSize: 14, boxShadow: '0 10px 30px rgba(0,0,0,.25)', maxWidth: 'calc(100% - 32px)' }}>{toast}</div>
       ) : null}
     </div>
   );
