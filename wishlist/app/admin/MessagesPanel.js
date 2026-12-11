@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { SelectAll } from './BulkBar';
 import { CONTACT_TOPICS, MESSAGE_STATUSES, CONTACT_METHODS, topicLabel, messageStatusLabel, telDigits, waDigits } from '@/lib/fields';
 
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', year: 'numeric' });
@@ -19,7 +20,9 @@ function ReplyLinks({ m }) {
   );
 }
 
-export default function MessagesPanel({ messages, setMessages, onToast }) {
+// sel/setSel: ticked messages by id (kept by the dashboard, which shows the bar to email them).
+// onSendEmail(person): opens the email screen to answer one person.
+export default function MessagesPanel({ messages, setMessages, onToast, sel = {}, setSel = () => {}, onSendEmail }) {
   const router = useRouter();
   const [q, setQ] = useState('');
   const [topic, setTopic] = useState('');
@@ -68,6 +71,7 @@ export default function MessagesPanel({ messages, setMessages, onToast }) {
     const res = await fetch(`/api/admin/messages/${id}`, { method: 'DELETE' }).catch(() => null);
     if (!res || !res.ok) { onToast('Could not delete. Try again.'); return; }
     setMessages(all => all.filter(m => m.id !== id));
+    setSel(x => { const n = { ...x }; delete n[id]; return n; });
     setOpenId(null); setConfirmDelete(false);
     onToast('Message deleted.');
   }
@@ -105,13 +109,14 @@ export default function MessagesPanel({ messages, setMessages, onToast }) {
 
         {list.length ? (
           <div className="table-scroll">
-            <table className="wl-table msg-table">
+            <table className="wl-table msg-table has-pick">
               <thead>
-                <tr><th>Received</th><th>From</th><th>Topic</th><th>Message</th><th>Reply by</th><th>Status</th><th><span className="visually-hidden">Open</span></th></tr>
+                <tr><th className="pick"><SelectAll rows={list} sel={sel} setSel={setSel} label={`Select all ${list.length} shown`} /></th><th>Received</th><th>From</th><th>Topic</th><th>Message</th><th>Reply by</th><th>Status</th><th><span className="visually-hidden">Open</span></th></tr>
               </thead>
               <tbody>
                 {list.map(m => (
-                  <tr key={m.id} data-id={m.id} className={(m.status || 'new') === 'new' ? 'is-new' : ''}>
+                  <tr key={m.id} data-id={m.id} className={[(m.status || 'new') === 'new' ? 'is-new' : '', sel[m.id] ? 'picked' : ''].filter(Boolean).join(' ')}>
+                    <td className="pick"><input type="checkbox" className="form-check-input" aria-label={`Select the message from ${m.name}`} checked={Boolean(sel[m.id])} onChange={() => setSel(x => { const n = { ...x }; if (n[m.id]) delete n[m.id]; else n[m.id] = true; return n; })} /></td>
                     <td className="text-nowrap">{fmt.format(new Date(m.createdAt))}<div className="sub">{fmtTime.format(new Date(m.createdAt))}{m.source === 'demo' ? ', from demo' : ''}</div></td>
                     <td><button type="button" className="btn p-0 text-start co border-0" style={{ fontWeight: 700 }} onClick={() => show(m)}>{m.name}</button><div className="sub">{[m.company, m.senderRole].filter(Boolean).join(', ')}</div></td>
                     <td><span className="topic-pill">{topicLabel(m.topic)}</span></td>
@@ -136,7 +141,7 @@ export default function MessagesPanel({ messages, setMessages, onToast }) {
           </div>
         )}
       </div>
-      <p className="small text-grey mt-3 mb-0">Showing {list.length} of {messages.length}.</p>
+      <p className="small text-grey mt-3 mb-0">Showing {list.length} of {messages.length}. Tick people to answer them or send the demo link.</p>
 
       {open ? (
         <>
@@ -154,6 +159,7 @@ export default function MessagesPanel({ messages, setMessages, onToast }) {
               <div className="msg-full mb-3">{open.message}</div>
               <div className="d-flex gap-2 flex-wrap mb-3">
                 <a className="btn btn-wg btn-sm" href={replyMail(open)}><i className="bi bi-envelope me-2" aria-hidden="true" />Reply by email</a>
+                {onSendEmail ? <button type="button" className="btn btn-line btn-sm" onClick={() => { const p = { email: open.email, name: open.name, company: open.company || '', messageId: open.id }; setOpenId(null); onSendEmail(p); }}><i className="bi bi-send me-2" aria-hidden="true" />Reply with a template</button> : null}
                 {open.phone ? <a className="btn btn-line btn-sm" href={`tel:${telDigits(open.phone)}`}><i className="bi bi-telephone me-2" aria-hidden="true" />Call</a> : null}
                 {open.phone ? <a className="btn btn-line btn-sm" href={`https://wa.me/${waDigits(open.phone)}`} target="_blank" rel="noopener"><i className="bi bi-whatsapp me-2" aria-hidden="true" />WhatsApp</a> : null}
               </div>
@@ -170,6 +176,8 @@ export default function MessagesPanel({ messages, setMessages, onToast }) {
                   ['Reply by', methodLabel(open.contactMethod)],
                   ['Came from', open.source === 'demo' ? 'The WeGaat demo' : 'The wish list website'],
                   ['Email alert', open.notified ? 'Sent' : open.notifyError ? `Not sent (${open.notifyError})` : 'Not sent'],
+                  ['Last email', open.lastEmailAt ? `${open.lastEmailName || 'An email'}, ${fmtFull.format(new Date(open.lastEmailAt))}` : ''],
+                  ['Demo email', open.demoSentAt ? `Sent ${fmtFull.format(new Date(open.demoSentAt))}` : open.demoOpenedAt ? `Opened in your email app ${fmtFull.format(new Date(open.demoOpenedAt))}` : ''],
                 ].filter(([, v]) => v).map(([k, v]) => (
                   <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>
                 ))}

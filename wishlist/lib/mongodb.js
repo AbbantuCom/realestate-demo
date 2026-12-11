@@ -23,6 +23,8 @@ export async function getDb() {
       await col.createIndex({ email: 1 }, { unique: true });
       await col.createIndex({ createdAt: -1 });
       await db.collection('messages').createIndex({ createdAt: -1 });
+      await db.collection('demoEmails').createIndex({ createdAt: -1 });
+      await db.collection('demoEmails').createIndex({ email: 1 });
       return db;
     }).catch(err => {
       g._wishlistMongo = null; // allow a retry on the next request
@@ -42,7 +44,12 @@ export async function getMessages() {
   return (await getDb()).collection('messages');
 }
 
-// Dashboard settings, such as the admin password hash.
+// Log of demo link emails sent from the dashboard (one record per person per send).
+export async function getDemoEmails() {
+  return (await getDb()).collection('demoEmails');
+}
+
+// Dashboard settings, such as the admin password hash and the demo email template.
 export async function getSettings() {
   return (await getDb()).collection('settings');
 }

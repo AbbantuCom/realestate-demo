@@ -37,11 +37,12 @@ To get email alerts locally, fill in `RESEND_API_KEY` and `NOTIFY_EMAIL` in `.en
 | `RESEND_API_KEY` | Your Resend API key. |
 | `NOTIFY_EMAIL` | **The address that receives "someone wants to join" and "new message" emails.** Separate several addresses with commas. |
 | `RESEND_FROM` | The sender. Keep `WeGaat Wish List <onboarding@resend.dev>` until you verify a domain in Resend. |
+| `RESEND_INVITE_FROM` | The sender for emails from the **Send emails** tab, for example `WeGaat <invite@wegaat.com>`. Must be on a domain verified in Resend. Leave it out to use `RESEND_FROM`. |
 | `SEND_CONFIRMATION` | `true` also sends each applicant a "you are on the list" email. This needs a verified domain. |
 | `ADMIN_PASSWORD` | The setup password for `/admin`. Use it to sign in the first time, then set your own password from the dashboard. |
 | `ADMIN_SESSION_SECRET` | A random string that signs the dashboard cookie (`openssl rand -base64 32`). |
 | `SITE_URL` | This site's public address. It is used for the "Open dashboard" button in the alert email. |
-| `NEXT_PUBLIC_DEMO_URL` | Optional. Where the "View the demo" links point. Leave empty to hide them. |
+| `NEXT_PUBLIC_DEMO_URL` | Optional. Where the "View the demo" links point. Leave empty to hide them. Also fills in the demo link the first time you open **Send emails**. |
 | `CONTACT_EMAIL`, `CONTACT_PHONE`, `CONTACT_WHATSAPP`, `CONTACT_HOURS` | Optional. The team's own email, phone, WhatsApp number and opening hours, shown on the contact page. Each one that is empty is hidden. |
 
 The full list with examples is in `.env.example`.
@@ -81,9 +82,31 @@ You can:
 - search, and filter by type and status;
 - email, call or WhatsApp anyone in one click;
 - set a status: New, Contacted, Setting up, Live or Not a fit;
-- write private notes, export everything to CSV, or delete an entry.
+- write private notes, export everything to CSV, or delete an entry;
+- tick one person, several, or everyone shown (the box at the top of the list), then use the bar at the bottom of the screen: **Send demo link email**, or **Send another email** to pick one of your other emails (or write a new one). The **Send emails** tab opens with those people chosen and that email loaded; check the preview and press Send.
 
-The **Messages** tab lists everything sent with "Contact the WeGaat team": topic, message, and how the person wants a reply. Reply by email, phone or WhatsApp in one click, set a status (New, Replied or Closed), add notes, export to CSV or delete. The tab shows how many messages are new.
+The **Messages** tab lists everything sent with "Contact the WeGaat team": topic, message, and how the person wants a reply. Reply by email, phone or WhatsApp in one click, set a status (New, Replied or Closed), add notes, export to CSV or delete. The tab shows how many messages are new. Tick messages to answer several people with one of your emails, or use **Reply with a template** on one message.
+
+The **Send emails** tab sends designed emails, each person getting their own copy addressed to them by name. It starts with four emails, all editable:
+
+- **Demo link email:** the invitation to view the demo (always kept, it cannot be deleted);
+- **Thanks for joining**, **Set up your storefront** and **Reply to a message** (replace the text in square brackets with your answer; the email will not send until you do).
+
+Add your own with **New email**, copy one with **Duplicate this email**, or delete one. Each email has its own name, wording, box of points, banner photo and button. The button can open the demo link, write to your contact email, open another link, or be left out. Sending an email whose button opens the demo counts as "demo sent" for that person; every email is remembered as their last email. Changes are kept while you move between tabs; **Save** keeps them for next time.
+
+Sending works in two ways:
+
+- **From this dashboard (Resend):** with `RESEND_API_KEY` set, the dashboard sends the designed email itself through Resend, one copy per person, and records the result. It always sends from `RESEND_INVITE_FROM` (or `RESEND_FROM` if that is not set), which must be on a domain verified in Resend (Resend > Domains). With Resend's test address `onboarding@resend.dev`, emails only reach the address you signed up to Resend with, so clients will not receive them. The tab checks the sending address and warns you (the check needs a "full access" API key; with a sending-only key it is skipped).
+- **From Gmail or your email app (no setup):** each person also gets a **Send with Gmail** button and a **Send with email app** button (a mailto link). A new email opens, already filled in, and you press Send there, from your own account. It is filled in as plain text; to send the designed version, tick "Leave the message empty", click **Copy design** and paste it into the email. For several people there is also one email to all of them in BCC, with a general greeting. The dashboard records that you opened the email, but it cannot see whether you pressed Send. This is the only way when `RESEND_API_KEY` is empty.
+
+In both cases:
+
+- **Demo link:** paste the current address. Every email whose button opens the demo uses it, so change it here whenever the demo moves.
+- **Sender and contact:** the sender name people see, and the **contact email**: replies go there and the email shows it ("Questions? Write to us at …"). It starts as `CONTACT_EMAIL` if that is set. The sending address itself is not chosen here; it comes from `RESEND_INVITE_FROM`.
+- **The email:** name (only you see it), subject, inbox preview line, heading, greeting, message, a box of points with its title, the button, banner image and sign-off. `{name}` becomes the person's first name and `{company}` their company.
+- **Preview:** shows exactly what each person receives, at desktop or phone width.
+- **Who to send it to:** people ticked on the Wish list or Messages tab arrive here already chosen. You can also pick people here (filter to those not sent the demo, or not sent any email yet), or type addresses. Each person gets their own copy. Send yourself a test first; you confirm before a real send. At most 30 people per send and 150 emails an hour (Resend's own plan limits also apply).
+- **Sent emails** lists every send with the email used and its result. A wish list entry shows when the demo was sent to them and their last email.
 
 ## How sign-ups are handled
 
