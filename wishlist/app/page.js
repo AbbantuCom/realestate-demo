@@ -68,7 +68,6 @@ export default function Home() {
         <section className="hero">
           <div className="container-wg">
             <div>
-              <span className="eyebrow light">Now inviting founding members</span>
               <h1>
                 Showcase your developments, homes and builds <em>where buyers look first.</em>
               </h1>
