@@ -1557,7 +1557,7 @@ body{font-family:var(--font-body);line-height:1.65}
 /* Typography: the serif is kept for headings and editorial moments */
 h1,h2,.h1,.h2,.font-display,.display-title,.page-head h1,.hero h1,.modal-title,.offcanvas-title,
 .cat-tile h3,.loc-card h3,.empty-state h3,.success-state h3,.why-quote p,.login-art blockquote,
-.step .num,.hero-meta strong,.vp-pagehead h1,.brand-word,.kind-tile h3{font-family:var(--font-heading);font-weight:400;letter-spacing:0}
+.vp-pagehead h1,.brand-word,.kind-tile h3{font-family:var(--font-heading);font-weight:400;letter-spacing:0}
 h2.h3,h2.h4,h2.h5,h2.h6,.h3.font-display{letter-spacing:0}
 .brand-word{letter-spacing:.005em}
 .lead-wg{line-height:1.75}
@@ -1682,6 +1682,11 @@ h1 :is(em,span,strong,b,a,small,i:not(.bi)),h2 :is(em,span,strong,b,a,small,i:no
 :is(.sf-footer,.vp-sidebar,.hero,.co-hero,.login-art,.rep-hero,.rep-banner,.sub-band,.build-band,.cat-tile,.loc-card,.kind-tile,.bt-tile,.co-mini,.bg-forest,.seat-banner) .eyebrow{color:var(--wg-gold)}
 .step .num{color:var(--wg-gold-600)}
 code{color:var(--wg-garnet)}
+/* Numbers use the paragraph font (Manrope) on every page */
+.hero-meta strong,.step .num,h1>span.text-gold{font-family:var(--font-body);letter-spacing:-.02em}
+.hero-meta strong{font-weight:700}
+.step .num{font-weight:600}
+h1>span.text-gold{font-weight:600}
 </style>
 </head>
 <body>
