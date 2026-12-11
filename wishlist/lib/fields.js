@@ -84,7 +84,7 @@ const HAS_LETTER = /\p{L}/u;
 
 const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .,'’()-]*$/u;
 const PHONE_RE = /^\+?[0-9 ().-]+$/;
-const EMAIL_RE = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+export const EMAIL_RE = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
 const WEB_RE = /^(https?:\/\/)?([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(:\d{2,5})?(\/[A-Za-z0-9\-._~%!$&()*+,;=:@\/?#]*)?$/;
 const HANDLE_RE = /^@[A-Za-z0-9._]{2,60}$/;
 // Up to two numbers, e.g. "+256 772 123 456 / 0701 987 654".

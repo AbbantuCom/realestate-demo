@@ -4,24 +4,64 @@ import { typeLabel, topicLabel, CONTACT_METHODS, telDigits, waDigits } from './f
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const siteUrl = () => (process.env.SITE_URL || '').replace(/\/$/, '');
 
-async function sendEmail({ to, subject, html, text, replyTo }) {
+const DEFAULT_FROM = 'WeGaat Wish List <onboarding@resend.dev>';
+const resendBase = () => process.env.RESEND_API_BASE || 'https://api.resend.com';
+
+/** Sends one email through Resend. `from` overrides RESEND_FROM. Returns { ok, id } or { ok: false, error, status }. */
+export async function sendEmail({ to, subject, html, text, replyTo, from }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { ok: false, skipped: 'RESEND_API_KEY is not set' };
-  const from = process.env.RESEND_FROM || 'WeGaat Wish List <onboarding@resend.dev>';
-  const base = process.env.RESEND_API_BASE || 'https://api.resend.com';
+  const sender = from || process.env.RESEND_FROM || DEFAULT_FROM;
   try {
-    const res = await fetch(`${base}/emails`, {
+    const res = await fetch(`${resendBase()}/emails`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to, subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from: sender, to, subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
       signal: AbortSignal.timeout(10000),
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) return { ok: false, error: body.message || `Resend answered ${res.status}` };
+    if (!res.ok) return { ok: false, status: res.status, error: body.message || `Resend answered ${res.status}` };
     return { ok: true, id: body.id };
   } catch (err) {
-    return { ok: false, error: err.message };
+    return { ok: false, status: 0, error: err.name === 'TimeoutError' ? 'Resend did not answer in time.' : err.message };
   }
+}
+
+/**
+ * The sender for "Send demo" emails: RESEND_INVITE_FROM (for example "WeGaat <invite@wegaat.com>"),
+ * or RESEND_FROM when that is not set. Split into name and address for the dashboard.
+ * Kept on the server: the dashboard cannot choose a different sending address.
+ */
+export function resendInfo() {
+  const invite = (process.env.RESEND_INVITE_FROM || '').trim();
+  const raw = invite || (process.env.RESEND_FROM || DEFAULT_FROM).trim();
+  const m = raw.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/);
+  return {
+    configured: Boolean(process.env.RESEND_API_KEY),
+    fromName: m ? m[1].trim() : '',
+    fromEmail: (m ? m[2] : raw).trim().toLowerCase(),
+    fromSetting: invite ? 'RESEND_INVITE_FROM' : 'RESEND_FROM',
+  };
+}
+
+// The domains on the Resend account and whether each is verified, so the dashboard can say
+// which From addresses will work. Needs a "full access" key; with a sending-only key this
+// returns null and the dashboard simply does not show the check. Cached for 5 minutes.
+const g = globalThis;
+export async function resendDomains() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return null;
+  if (g._wgDomains && g._wgDomains.key === key && Date.now() - g._wgDomains.at < 5 * 60e3) return g._wgDomains.list;
+  let list = null;
+  try {
+    const res = await fetch(`${resendBase()}/domains`, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(6000) });
+    if (res.ok) {
+      const body = await res.json().catch(() => ({}));
+      if (Array.isArray(body.data)) list = body.data.map(d => ({ name: String(d.name || '').toLowerCase(), status: String(d.status || '') })).filter(d => d.name);
+    }
+  } catch { list = null; }
+  g._wgDomains = { key, at: Date.now(), list };
+  return list;
 }
 
 function rows(entry) {

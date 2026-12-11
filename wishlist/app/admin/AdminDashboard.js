@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import Brand from '@/components/Brand';
 import PasswordPanel from './PasswordPanel';
 import MessagesPanel from './MessagesPanel';
+import DemoEmailPanel from './DemoEmailPanel';
+import BulkBar, { SelectAll } from './BulkBar';
 import { BUSINESS_TYPES, STATUSES, CONTACT_METHODS, typeLabel, statusLabel, telDigits, waDigits } from '@/lib/fields';
 
 const STATUS_COLOR = { new: '#651f35', contacted: '#7e5f3a', onboarding: '#3f6fb5', live: '#304c3e', not_fit: '#a2432f' };
@@ -11,6 +13,10 @@ const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 
 const fmtFull = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const waOf = e => waDigits(e.whatsappSame ? e.phone : e.whatsapp || e.phone);
 const methodLabel = v => (CONTACT_METHODS.find(c => c.value === v) || {}).label || v;
+// The people a list hands to the email screen.
+const personOfEntry = e => ({ email: e.email, name: e.contactName, company: e.companyName, entryId: e.id });
+const personOfMessage = m => ({ email: m.email, name: m.name, company: m.company || '', messageId: m.id });
+
 
 function ContactLinks({ e }) {
   return (
@@ -22,7 +28,7 @@ function ContactLinks({ e }) {
   );
 }
 
-export default function AdminDashboard({ initialEntries, initialMessages = [], initialTab = 'wishlist', dbError, setupPassword = false, passwordChangedAt = null, minPassword = 10 }) {
+export default function AdminDashboard({ initialEntries, initialMessages = [], initialTab = 'wishlist', emailSettings, demoHistory = [], mailer = { configured: false, fromEmail: '', domains: null }, siteUrl = '', dbError, setupPassword = false, passwordChangedAt = null, minPassword = 10 }) {
   const router = useRouter();
   const [entries, setEntries] = useState(initialEntries);
   const [messages, setMessages] = useState(initialMessages);
@@ -36,12 +42,18 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pwOpen, setPwOpen] = useState(false);
+  // Emails and their unsaved edits live here, so they survive switching tabs.
+  const [emails, setEmails] = useState(emailSettings);
+  // Ticked rows, by id: wish list entries and messages.
+  const [sel, setSel] = useState({});
+  const [msel, setMsel] = useState({});
+  const [preselect, setPreselect] = useState(null);
 
   useEffect(() => { setEntries(initialEntries); setMessages(initialMessages); setRefreshing(false); }, [initialEntries, initialMessages]);
   const newMessages = messages.filter(m => (m.status || 'new') === 'new').length;
   const pickTab = t => {
     setTab(t); setOpenId(null);
-    window.history.replaceState(null, '', t === 'messages' ? '/admin?tab=messages' : '/admin');
+    window.history.replaceState(null, '', t === 'wishlist' ? '/admin' : `/admin?tab=${t}`);
   };
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t); }, [toast]);
   useEffect(() => {
@@ -52,6 +64,18 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
   }, [openId]);
 
   const open = entries.find(e => e.id === openId) || null;
+
+  const picked = tab === 'wishlist' ? entries.filter(e => sel[e.id]) : tab === 'messages' ? messages.filter(m => msel[m.id]) : [];
+  // Opens the email screen with these people chosen and this email ('new' for a new one) ready to check and send.
+  function sendTo(people, templateId) {
+    setPreselect({ people, templateId, n: Date.now() });
+    pickTab('demo');
+    window.scrollTo({ top: 0 });
+  }
+  function sendPicked(templateId) {
+    if (tab === 'wishlist') { sendTo(picked.map(personOfEntry), templateId); setSel({}); }
+    else { sendTo(picked.map(personOfMessage), templateId); setMsel({}); }
+  }
 
   const stats = useMemo(() => {
     const weekAgo = Date.now() - 7 * 864e5;
@@ -88,6 +112,7 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
     const res = await fetch(`/api/admin/entries/${id}`, { method: 'DELETE' }).catch(() => null);
     if (!res || !res.ok) { setToast('Could not delete. Try again.'); return; }
     setEntries(list => list.filter(e => e.id !== id));
+    setSel(x => { const n = { ...x }; delete n[id]; return n; });
     setOpenId(null); setConfirmDelete(false);
     setToast('Entry deleted.');
   }
@@ -121,10 +146,18 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
             <button type="button" role="tab" id="tab-messages" aria-controls="panel-messages" aria-selected={tab === 'messages'} className={tab === 'messages' ? 'active' : ''} onClick={() => pickTab('messages')}>
               <i className="bi bi-chat-left-text" aria-hidden="true" />Messages{newMessages ? <span className="cnt new">{newMessages} new</span> : <span className="cnt">{messages.length}</span>}
             </button>
+            <button type="button" role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected={tab === 'demo'} className={tab === 'demo' ? 'active' : ''} onClick={() => pickTab('demo')}>
+              <i className="bi bi-send" aria-hidden="true" />Send emails
+            </button>
           </div>
 
           <div className="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
-            {tab === 'messages' ? (
+            {tab === 'demo' ? (
+              <div>
+                <h1 className="h3 mb-1">Send emails</h1>
+                <p className="text-grey mb-0">Choose an email (the demo link invite or one of your own), check it, choose who gets it and send it.</p>
+              </div>
+            ) : tab === 'messages' ? (
               <div>
                 <h1 className="h3 mb-1">Messages to the WeGaat team</h1>
                 <p className="text-grey mb-0">Sent with the "Contact the WeGaat team" form, newest first. Times are Kampala time.</p>
@@ -152,8 +185,12 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
             <div className="alert-wg mb-4" role="alert"><strong>Database not reachable.</strong> {dbError}</div>
           ) : null}
 
-          {tab === 'messages' ? (
-            <MessagesPanel messages={messages} setMessages={setMessages} onToast={setToast} />
+          {/* Stays mounted while hidden, so chosen people and unsaved edits are kept between tabs. */}
+          <div hidden={tab !== 'demo'}>
+            <DemoEmailPanel entries={entries} messages={messages} setEntries={setEntries} setMessages={setMessages} emails={emails} setEmails={setEmails} history={demoHistory} mailer={mailer} siteUrl={siteUrl} onToast={setToast} preselect={preselect} />
+          </div>
+          {tab === 'demo' ? null : tab === 'messages' ? (
+            <MessagesPanel messages={messages} setMessages={setMessages} onToast={setToast} sel={msel} setSel={setMsel} onSendEmail={p => sendTo([p], 'reply')} />
           ) : (<div role="tabpanel" id="panel-wishlist" aria-labelledby="tab-wishlist">
           <div className="stat-grid">
             <div className="stat"><div className="lbl"><i className="bi bi-people" aria-hidden="true" />Total</div><div className="val">{stats.total}</div><div className="sub" suppressHydrationWarning>{stats.week} in the last 7 days</div></div>
@@ -185,13 +222,14 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
 
             {list.length ? (
               <div className="table-scroll">
-                <table className="wl-table">
+                <table className="wl-table has-pick">
                   <thead>
-                    <tr><th>Joined</th><th>Company</th><th>Type</th><th>Contact</th><th>Location</th><th>Wants to start</th><th>Status</th><th><span className="visually-hidden">Open</span></th></tr>
+                    <tr><th className="pick"><SelectAll rows={list} sel={sel} setSel={setSel} label={`Select all ${list.length} shown`} /></th><th>Joined</th><th>Company</th><th>Type</th><th>Contact</th><th>Location</th><th>Wants to start</th><th>Status</th><th><span className="visually-hidden">Open</span></th></tr>
                   </thead>
                   <tbody>
                     {list.map(e => (
-                      <tr key={e.id} data-id={e.id}>
+                      <tr key={e.id} data-id={e.id} className={sel[e.id] ? 'picked' : ''}>
+                        <td className="pick"><input type="checkbox" className="form-check-input" aria-label={`Select ${e.contactName}, ${e.companyName}`} checked={Boolean(sel[e.id])} onChange={() => setSel(x => { const n = { ...x }; if (n[e.id]) delete n[e.id]; else n[e.id] = true; return n; })} /></td>
                         <td className="text-nowrap">{fmt.format(new Date(e.createdAt))}{e.source === 'demo' ? <div className="sub">From demo</div> : null}</td>
                         <td><button type="button" className="btn p-0 text-start co border-0" style={{ fontWeight: 700 }} onClick={() => showEntry(e)}>{e.companyName}</button><div className="sub">{e.portfolio}</div></td>
                         <td><span className={`type-pill ${e.businessType}`}>{typeLabel(e.businessType)}</span></td>
@@ -206,6 +244,7 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
                           <select id={`st-${e.id}`} className="form-select" value={e.status || 'new'} onChange={ev => patch(e.id, { status: ev.target.value }, `${e.companyName}: ${statusLabel(ev.target.value)}`)}>
                             {STATUSES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
                           </select>
+                          {e.demoSentAt ? <div className="sub mt-1"><i className="bi bi-send-check me-1" aria-hidden="true" />Demo sent {fmt.format(new Date(e.demoSentAt))}</div> : null}
                         </td>
                         <td><button type="button" className="btn btn-line btn-sm" onClick={() => showEntry(e)}>View</button></td>
                       </tr>
@@ -220,7 +259,7 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
               </div>
             )}
           </div>
-          <p className="small text-grey mt-3 mb-0">Showing {list.length} of {entries.length}.</p>
+          <p className="small text-grey mt-3 mb-0">Showing {list.length} of {entries.length}. Tick people to send them the demo link or another email.</p>
           </div>)}
         </div>
       </main>
@@ -242,6 +281,7 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
                 <a className="btn btn-wg btn-sm" href={`mailto:${open.email}`}><i className="bi bi-envelope me-2" aria-hidden="true" />Email</a>
                 <a className="btn btn-line btn-sm" href={`tel:${telDigits(open.phone)}`}><i className="bi bi-telephone me-2" aria-hidden="true" />Call</a>
                 <a className="btn btn-line btn-sm" href={`https://wa.me/${waOf(open)}`} target="_blank" rel="noopener"><i className="bi bi-whatsapp me-2" aria-hidden="true" />WhatsApp</a>
+                <button type="button" className="btn btn-line btn-sm" onClick={() => { const p = personOfEntry(open); setOpenId(null); sendTo([p], 'demo'); }}><i className="bi bi-send me-2" aria-hidden="true" />Send demo link</button>
               </div>
               <div className="mb-3">
                 <label className="form-label" htmlFor="dStatus">Status</label>
@@ -265,6 +305,8 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
                   ['Heard about us', open.heardFrom],
                   ['Came from', open.source === 'demo' ? 'The WeGaat demo' : 'The wish list website'],
                   ['Email alert', open.notified ? 'Sent' : open.notifyError ? `Not sent (${open.notifyError})` : 'Not sent'],
+                  ['Last email', open.lastEmailAt ? `${open.lastEmailName || 'An email'}, ${fmtFull.format(new Date(open.lastEmailAt))}` : ''],
+                  ['Demo email', open.demoSentAt ? `Sent ${fmtFull.format(new Date(open.demoSentAt))}${open.demoSentCount > 1 ? ` (${open.demoSentCount} times)` : ''}` : open.demoOpenedAt ? `Opened in your email app ${fmtFull.format(new Date(open.demoOpenedAt))}` : 'Not sent yet'],
                   ['Message', open.message],
                 ].filter(([, v]) => v).map(([k, v]) => (
                   <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>
@@ -299,8 +341,10 @@ export default function AdminDashboard({ initialEntries, initialMessages = [], i
         minPassword={minPassword}
       />
 
+      <BulkBar count={picked.length} templates={emails.templates} onSend={sendPicked} onClear={() => (tab === 'wishlist' ? setSel({}) : setMsel({}))} />
+
       {toast ? (
-        <div role="status" style={{ position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)', background: '#302e2b', color: '#fff', padding: '12px 18px', borderRadius: 10, zIndex: 1060, fontSize: 14, boxShadow: '0 10px 30px rgba(0,0,0,.25)', maxWidth: 'calc(100% - 32px)' }}>{toast}</div>
+        <div role="status" style={{ position: 'fixed', bottom: picked.length ? 150 : 20, left: '50%', transform: 'translateX(-50%)', background: '#302e2b', color: '#fff', padding: '12px 18px', borderRadius: 10, zIndex: 1060, fontSize: 14, boxShadow: '0 10px 30px rgba(0,0,0,.25)', maxWidth: 'calc(100% - 32px)' }}>{toast}</div>
       ) : null}
     </div>
   );
