@@ -95,11 +95,11 @@ export async function notifyOwner(entry, { updated = false } = {}) {
   const waNumber = waDigits(entry.whatsappSame ? entry.phone : entry.whatsapp || entry.phone);
   const subject = `${updated ? 'Updated' : 'New'} wish list request: ${entry.companyName} (${typeLabel(entry.businessType)})`;
   const btn = (href, label, dark) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 18px;border-radius:6px;font-weight:bold;text-decoration:none;font-size:14px;${dark ? 'background:#651F35;color:#ffffff' : 'background:#ffffff;color:#651F35;border:1px solid #651F35'}">${esc(label)}</a>`;
-  const html = `<!doctype html><html><body style="margin:0;background:#F4EEE5;font-family:Manrope,Arial,Helvetica,sans-serif;color:#302E2B">
+  const html = `<!doctype html><html><body style="margin:0;background:#F4EEE5;font-family:Arial,Helvetica,sans-serif;color:#302E2B">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4EEE5;padding:24px 12px"><tr><td align="center">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #E5DDD2">
     <tr><td style="background:#651F35;padding:22px 28px;color:#ffffff">
-      <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#C8A77D;font-weight:bold">WeGaat wish list</div>
+      <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#D6C6AE;font-weight:bold">WeGaat wish list</div>
       <div style="font-size:22px;font-weight:bold;margin-top:6px">${esc(entry.companyName)} ${updated ? 'updated their request' : 'wants to join'}</div>
       <div style="font-size:14px;margin-top:4px;color:#EAD7DC">${esc(typeLabel(entry.businessType))} in ${esc(entry.city)}</div>
     </td></tr>
@@ -121,10 +121,10 @@ export async function confirmToApplicant(entry) {
   if (process.env.SEND_CONFIRMATION !== 'true') return { ok: false, skipped: 'SEND_CONFIRMATION is off' };
   const first = entry.contactName.split(' ')[0];
   const subject = 'You are on the WeGaat wish list';
-  const html = `<!doctype html><html><body style="margin:0;background:#F4EEE5;font-family:Manrope,Arial,Helvetica,sans-serif;color:#302E2B">
+  const html = `<!doctype html><html><body style="margin:0;background:#F4EEE5;font-family:Arial,Helvetica,sans-serif;color:#302E2B">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px"><tr><td align="center">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:10px;border:1px solid #E5DDD2">
-    <tr><td style="background:#651F35;padding:22px 28px;color:#ffffff;font-size:22px;font-weight:bold">We<span style="color:#C8A77D">G</span>aat</td></tr>
+    <tr><td style="background:#651F35;padding:22px 28px;color:#ffffff;font-size:22px;font-weight:bold">We<span style="color:#D6C6AE">G</span>aat</td></tr>
     <tr><td style="padding:26px 28px;font-size:15px;line-height:1.6">
       <p style="margin:0 0 14px">Hello ${esc(first)},</p>
       <p style="margin:0 0 14px">Thank you for adding ${esc(entry.companyName)} to the WeGaat wish list. A member of our team will contact you to set up your storefront and answer your questions.</p>
@@ -152,15 +152,15 @@ export async function notifyMessage(msg) {
   const subject = `Message for the WeGaat team: ${topicLabel(msg.topic)} from ${msg.name}`;
   const wa = msg.phone ? waDigits(msg.phone) : '';
   const btn = (href, label, dark) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 18px;border-radius:6px;font-weight:bold;text-decoration:none;font-size:14px;${dark ? 'background:#651F35;color:#ffffff' : 'background:#ffffff;color:#651F35;border:1px solid #651F35'}">${esc(label)}</a>`;
-  const html = `<!doctype html><html><body style="margin:0;background:#F4EEE5;font-family:Manrope,Arial,Helvetica,sans-serif;color:#302E2B">
+  const html = `<!doctype html><html><body style="margin:0;background:#F4EEE5;font-family:Arial,Helvetica,sans-serif;color:#302E2B">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4EEE5;padding:24px 12px"><tr><td align="center">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #E5DDD2">
     <tr><td style="background:#651F35;padding:22px 28px;color:#ffffff">
-      <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#C8A77D;font-weight:bold">Contact the WeGaat team</div>
+      <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#D6C6AE;font-weight:bold">Contact the WeGaat team</div>
       <div style="font-size:22px;font-weight:bold;margin-top:6px">${esc(msg.name)} sent a message</div>
       <div style="font-size:14px;margin-top:4px;color:#EAD7DC">${esc(topicLabel(msg.topic))}</div>
     </td></tr>
-    <tr><td style="padding:22px 28px 4px"><div style="background:#FAF7F2;border-left:3px solid #304C3E;padding:14px 16px;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(msg.message)}</div></td></tr>
+    <tr><td style="padding:22px 28px 4px"><div style="background:#FAF7F2;border-left:3px solid #7B2D3B;padding:14px 16px;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(msg.message)}</div></td></tr>
     <tr><td style="padding:16px 28px 6px">
       ${btn(`mailto:${msg.email}?subject=${encodeURIComponent('Re: your message to WeGaat')}`, 'Reply by email', true)}${msg.phone ? btn(`tel:${telDigits(msg.phone)}`, 'Call') : ''}${wa ? btn(`https://wa.me/${wa}`, 'WhatsApp') : ''}${admin ? btn(admin, 'Open dashboard') : ''}
     </td></tr>

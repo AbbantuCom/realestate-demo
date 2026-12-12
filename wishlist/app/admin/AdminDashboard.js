@@ -8,7 +8,7 @@ import DemoEmailPanel from './DemoEmailPanel';
 import BulkBar, { SelectAll } from './BulkBar';
 import { BUSINESS_TYPES, STATUSES, CONTACT_METHODS, typeLabel, statusLabel, telDigits, waDigits } from '@/lib/fields';
 
-const STATUS_COLOR = { new: '#651f35', contacted: '#7e5f3a', onboarding: '#3f6fb5', live: '#304c3e', not_fit: '#a2432f' };
+const STATUS_COLOR = { new: '#651f35', contacted: '#7a6a55', onboarding: '#3f6fb5', live: '#7b2d3b', not_fit: '#a2432f' };
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', year: 'numeric' });
 const fmtFull = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const waOf = e => waDigits(e.whatsappSame ? e.phone : e.whatsapp || e.phone);

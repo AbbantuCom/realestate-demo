@@ -305,8 +305,8 @@ export function renderDemoEmail(template, recipient = {}, { siteUrl = '' } = {})
   const sender = t.fromName || 'WeGaat';
   const boxTitle = fill(t.highlightsTitle, r);
 
-  const serif = "'DM Serif Display',Georgia,'Times New Roman',serif";
-  const sans = 'Manrope,Arial,Helvetica,sans-serif';
+  const serif = 'Arial,Helvetica,sans-serif';
+  const sans = 'Arial,Helvetica,sans-serif';
   const p = txt => `<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#302E2B">${esc(txt).replace(/\n/g, '<br>')}</p>`;
 
   const html = `<!doctype html>
@@ -317,8 +317,8 @@ export function renderDemoEmail(template, recipient = {}, { siteUrl = '' } = {})
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E5DDD2;border-radius:16px;overflow:hidden">
   <tr><td style="background:#651F35;padding:20px 32px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-      <td style="font-family:${serif};font-size:26px;color:#FFFFFF;line-height:1">We<span style="color:#C8A77D">G</span>aat</td>
-      <td align="right" style="font-family:${sans};font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C8A77D;font-weight:bold">Property marketplace</td>
+      <td style="font-family:${serif};font-size:26px;color:#FFFFFF;line-height:1">We<span style="color:#D6C6AE">G</span>aat</td>
+      <td align="right" style="font-family:${sans};font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D6C6AE;font-weight:bold">Property marketplace</td>
     </tr></table>
   </td></tr>
   ${t.imageUrl ? `<tr><td style="padding:0;line-height:0">${webLink ? `<a href="${esc(webLink)}">` : ''}<img src="${esc(t.imageUrl)}" width="600" alt="${mode === 'demo' ? 'A preview of the WeGaat marketplace' : 'WeGaat'}" style="display:block;width:100%;max-width:600px;height:auto;border:0">${webLink ? '</a>' : ''}</td></tr>` : ''}
@@ -330,7 +330,7 @@ export function renderDemoEmail(template, recipient = {}, { siteUrl = '' } = {})
   ${highlights.length ? `<tr><td style="padding:0 32px 8px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF7F2;border:1px solid #E5DDD2;border-radius:12px">
       ${boxTitle ? `<tr><td style="padding:18px 20px 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold;color:#651F35">${esc(boxTitle)}</td></tr>` : '<tr><td style="height:12px;line-height:12px;font-size:0">&nbsp;</td></tr>'}
-      ${highlights.map(h => `<tr><td style="padding:4px 20px 10px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="top" style="padding:8px 12px 0 0"><div style="width:7px;height:7px;border-radius:50%;background:#304C3E"></div></td><td style="font-size:15px;line-height:1.55;color:#302E2B">${esc(h)}</td></tr></table></td></tr>`).join('')}
+      ${highlights.map(h => `<tr><td style="padding:4px 20px 10px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="top" style="padding:8px 12px 0 0"><div style="width:7px;height:7px;border-radius:50%;background:#7B2D3B"></div></td><td style="font-size:15px;line-height:1.55;color:#302E2B">${esc(h)}</td></tr></table></td></tr>`).join('')}
       <tr><td style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>
     </table>
   </td></tr>` : ''}
@@ -339,9 +339,9 @@ export function renderDemoEmail(template, recipient = {}, { siteUrl = '' } = {})
       <a href="${esc(link)}" style="display:inline-block;padding:15px 28px;font-family:${sans};font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:10px">${esc(fill(t.buttonLabel, r))}</a>
     </td></tr></table>
   </td></tr>` : ''}
-  ${webLink ? `<tr><td style="padding:8px 32px 0;font-size:13px;line-height:1.6;color:#706B64">If the button does not open, copy this link into your browser:<br><a href="${esc(webLink)}" style="color:#304C3E;word-break:break-all">${esc(webLink)}</a></td></tr>` : ''}
+  ${webLink ? `<tr><td style="padding:8px 32px 0;font-size:13px;line-height:1.6;color:#706B64">If the button does not open, copy this link into your browser:<br><a href="${esc(webLink)}" style="color:#7B2D3B;word-break:break-all">${esc(webLink)}</a></td></tr>` : ''}
   ${joinLink ? `<tr><td style="padding:18px 32px 0;font-size:15px;line-height:1.6;color:#302E2B">Ready to list with us? <a href="${esc(joinLink)}" style="color:#651F35;font-weight:bold">Join the wish list</a></td></tr>` : ''}
-  ${contact ? `<tr><td style="padding:18px 32px 0;font-size:15px;line-height:1.6;color:#302E2B">Questions? Write to us at <a href="mailto:${esc(contact)}" style="color:#304C3E;font-weight:bold">${esc(contact)}</a></td></tr>` : ''}
+  ${contact ? `<tr><td style="padding:18px 32px 0;font-size:15px;line-height:1.6;color:#302E2B">Questions? Write to us at <a href="mailto:${esc(contact)}" style="color:#7B2D3B;font-weight:bold">${esc(contact)}</a></td></tr>` : ''}
   <tr><td style="padding:26px 32px 32px">${signOff ? p(signOff).replace('margin:0 0 16px', 'margin:0') : ''}</td></tr>
   <tr><td style="padding:16px 32px;background:#FAF7F2;border-top:1px solid #E5DDD2;font-size:12px;line-height:1.6;color:#706B64">Sent by ${esc(sender)}. ${contact ? `Reply to this email or write to ${esc(contact)} if you have any questions.` : 'Reply to this email if you have any questions.'}</td></tr>
 </table>

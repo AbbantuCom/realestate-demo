@@ -36,14 +36,11 @@
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1567684014761-b65e2e59b9eb?w=1200&amp;h=630&amp;fit=crop&amp;q=70&amp;fm=jpg">
 <meta name="twitter:image:alt" content="Apartment balconies glowing at dusk, from the WeGaat property marketplace">
 <meta name="theme-color" content="#651F35">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23651F35'/%3E%3Cpath d='M14 20l8 26 10-20 10 20 8-26' fill='none' stroke='%23C8A77D' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23651F35'/%3E%3Cpath d='M14 20l8 26 10-20 10 20 8-26' fill='none' stroke='%23D6C6AE' stroke-width='4'/%3E%3C/svg%3E">
 
-<!-- Third-party: Bootstrap 5, Bootstrap Icons, Chart.js (dashboard only) · Typefaces: DM Serif Display (headings) and Manrope (interface), from Google Fonts -->
+<!-- Third-party: Bootstrap 5, Bootstrap Icons, Chart.js (dashboard only) · Typeface: Arial everywhere (system font, nothing downloaded) -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 /* =====================================================================
@@ -64,15 +61,15 @@
   --color-desire:#651F35;          /* Deep Garnet: primary actions, active states, prices */
   --color-desire-700:#521829;
   --color-desire-100:#F4E6EA;
-  --color-sanctuary:#304C3E;       /* Sanctuary Green: secondary actions, trust, calm accents */
-  --color-sanctuary-700:#263D32;
-  --color-sanctuary-100:#E6EBE3;
-  --color-champagne:#C8A77D;       /* Muted Champagne: restrained decoration, accents on dark */
-  --color-champagne-600:#7E5F3A;   /* champagne dark enough for text on light surfaces */
-  --color-champagne-100:#F3EADC;
-  --color-sage:#A8B4A1;            /* Quiet Sage: calm supporting accents */
-  --color-sage-600:#7F8D78;
-  --color-sage-100:#EDF0EA;
+  --color-sanctuary:#7B2D3B;       /* Maroon: secondary actions, trust, calm accents */
+  --color-sanctuary-700:#5E2230;
+  --color-sanctuary-100:#F3E4E7;
+  --color-champagne:#D6C6AE;       /* Beige: restrained decoration, accents on dark */
+  --color-champagne-600:#7A6A55;   /* beige dark enough for text on light surfaces */
+  --color-champagne-100:#F2ECE2;
+  --color-sage:#C4A7AC;            /* Dusty rose: calm supporting accents */
+  --color-sage-600:#8C5F68;
+  --color-sage-100:#F4ECED;
   --color-background:#F4EEE5;      /* Sanctuary Ivory */
   --color-surface:#FFFFFF;
   --color-surface-warm:#FAF7F2;
@@ -81,8 +78,8 @@
   --color-border:#E5DDD2;
   --color-border-strong:#D8CDBE;
   --color-danger:#A2432F;
-  --font-heading:"DM Serif Display", Georgia, "Times New Roman", serif;
-  --font-body:"Manrope", Arial, "Liberation Sans", Helvetica, sans-serif;
+  --font-heading:Arial, "Liberation Sans", Arimo, Helvetica, sans-serif;
+  --font-body:Arial, "Liberation Sans", Arimo, Helvetica, sans-serif;
   --radius-card:16px;
   --radius-button:10px;
   --radius-input:10px;
@@ -107,8 +104,8 @@
   --wg-sage-100:var(--color-sage-100);
   --wg-white:var(--color-surface);
   --wg-grey:var(--color-text-muted);
-  --wg-amber:#8A6420;
-  --wg-amber-100:#F5EBD7;
+  --wg-amber:#7A6A55;
+  --wg-amber-100:#F2ECE2;
   --wg-danger:var(--color-danger);
   --wg-danger-100:#F6E4DF;
   --wg-success:var(--color-sanctuary);
@@ -139,7 +136,7 @@
   --bs-link-color-rgb:48,76,62;
   --bs-link-hover-color:var(--wg-garnet);
   --bs-link-hover-color-rgb:101,31,53;
-  --bs-focus-ring-color:rgba(48,76,62,.28);
+  --bs-focus-ring-color:rgba(123,45,59,.28);
   --bs-border-radius:var(--radius);
 }
 
@@ -152,7 +149,7 @@ a{text-decoration:none;color:var(--wg-forest)}
 a:hover{color:var(--wg-gold-600)}
 ::selection{background:var(--wg-gold-100)}
 :focus-visible{outline:2px solid var(--wg-gold);outline-offset:2px}
-.btn:focus-visible,.form-control:focus,.form-select:focus{box-shadow:0 0 0 3px rgba(200,167,125,.28)!important;border-color:var(--wg-gold)!important}
+.btn:focus-visible,.form-control:focus,.form-select:focus{box-shadow:0 0 0 3px rgba(214,198,174,.28)!important;border-color:var(--wg-gold)!important}
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:3000;background:var(--wg-forest);color:#fff;padding:.6rem 1rem}
 .skip-link:focus{left:8px;color:#fff}
 .container-wg{max-width:1320px;margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
@@ -196,7 +193,7 @@ h4,.h4,h5,.h5,h6{font-family:var(--font-sans);font-weight:600}
 .btn-wg:hover,.btn-wg:focus{background:var(--wg-forest-700);color:#fff;border-color:var(--wg-forest-700)}
 .btn-wg:active{transform:translateY(1px)}
 .btn-gold{background:var(--wg-gold);color:var(--wg-forest-900);border:1px solid var(--wg-gold);padding:.72rem 1.35rem;font-weight:600}
-.btn-gold:hover,.btn-gold:focus{background:#D4B892;border-color:#D4B892;color:var(--wg-forest-900)}
+.btn-gold:hover,.btn-gold:focus{background:#E3D6C3;border-color:#E3D6C3;color:var(--wg-forest-900)}
 .btn-outline-wg{border:1px solid var(--wg-forest);color:var(--wg-forest);background:transparent;padding:.72rem 1.35rem}
 .btn-outline-wg:hover{background:var(--wg-forest);color:var(--wg-ivory)}
 .btn-outline-light-wg{border:1px solid rgba(244,238,229,.55);color:var(--wg-ivory);background:transparent;padding:.72rem 1.35rem}
@@ -225,7 +222,8 @@ body.is-home main#sfMain{margin-top:calc(var(--header-h) * -1)}
 .brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--wg-ink)}
 .brand-mark{width:34px;height:34px;flex:none}
 .brand-word{font-family:var(--font-display);font-size:1.55rem;font-weight:600;letter-spacing:.01em;color:var(--wg-forest);line-height:1}
-.brand-word span{color:var(--wg-gold)}
+.brand-word span{color:var(--wg-ink)}
+body.is-home .sf-header:not(.is-scrolled) .brand-word span,.sf-footer .brand-word span,.vp-sb-head .brand-word span,.login-art .brand-word span{color:var(--wg-gold)}
 .sf-nav{display:flex;align-items:center;gap:.25rem;margin:0 auto;list-style:none;padding:0}
 .sf-nav-link{position:relative;display:block;padding:.5rem .8rem;font-size:.92rem;font-weight:500;color:var(--wg-ink);white-space:nowrap}
 .sf-nav-link::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.2rem;height:1px;background:var(--wg-gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -240,15 +238,15 @@ body.is-home main#sfMain{margin-top:calc(var(--header-h) * -1)}
 .sub-band h2{color:#fff;margin:.8rem 0 1rem}
 .sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .sub-opt{display:flex;flex-direction:column;gap:.9rem;padding:1.5rem;border:1px solid rgba(244,238,229,.16);border-radius:6px;background:rgba(255,255,255,.03);color:#fff;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
-.sub-opt:hover,.sub-opt:focus-visible{border-color:var(--wg-gold);background:rgba(200,167,125,.08);color:#fff;transform:translateY(-2px)}
+.sub-opt:hover,.sub-opt:focus-visible{border-color:var(--wg-gold);background:rgba(214,198,174,.08);color:#fff;transform:translateY(-2px)}
 .sub-opt>i{font-size:1.6rem;color:var(--wg-gold)}
 .sub-opt strong{display:block;font-size:1.05rem}
 .sub-opt small{display:block;color:rgba(244,238,229,.65);font-size:.88rem;margin-top:.25rem}
 .sub-opt .sub-go{margin-top:auto;font-weight:700;font-size:.9rem;color:var(--wg-gold);border-top:1px solid rgba(244,238,229,.12);padding-top:.85rem}
 .sub-note{margin:1.4rem 0 0;font-size:.85rem;color:rgba(244,238,229,.55);display:flex;gap:.5rem;align-items:center}
 @media (max-width:767.98px){.sub-grid{grid-template-columns:1fr}}
-.sub-card{display:flex;gap:1rem;align-items:flex-start;background:#fff;border:1px solid #304C3E;border-radius:8px;padding:1.25rem 1.4rem;box-shadow:0 4px 18px rgba(48,76,62,.12)}
-.sub-card .sc-icon{width:44px;height:44px;border-radius:50%;background:#E6EBE3;color:#304C3E;display:grid;place-items:center;font-size:1.25rem;flex:none}
+.sub-card{display:flex;gap:1rem;align-items:flex-start;background:#fff;border:1px solid #7B2D3B;border-radius:8px;padding:1.25rem 1.4rem;box-shadow:0 4px 18px rgba(123,45,59,.12)}
+.sub-card .sc-icon{width:44px;height:44px;border-radius:50%;background:#F3E4E7;color:#7B2D3B;display:grid;place-items:center;font-size:1.25rem;flex:none}
 .sub-card h3{font-size:1.05rem;margin:0 0 .3rem}
 .sub-card p{color:var(--wg-grey);font-size:.92rem;margin:0 0 .85rem}
 .sub-card .sc-actions{display:flex;gap:.5rem;flex-wrap:wrap}
@@ -274,11 +272,11 @@ body.is-home main#sfMain{margin-top:calc(var(--header-h) * -1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(48,46,43,.86) 0%,rgba(48,46,43,.62) 34%,rgba(48,46,43,.12) 62%,rgba(48,46,43,0) 80%),linear-gradient(180deg,rgba(48,46,43,.55) 0%,rgba(48,46,43,0) 26%,rgba(48,46,43,0) 60%,rgba(48,46,43,.7) 100%)}
 .hero-inner{width:100%;padding-bottom:clamp(7.5rem,14vw,10rem);padding-top:calc(var(--header-h) + 4rem)}
 .hero h1{font-size:var(--fs-4xl);font-weight:400;max-width:13ch;line-height:1.04;margin:1.1rem 0 1.25rem}
-.hero h1 em{font-style:italic;color:#D9C29A}
+.hero h1 em{font-style:italic;color:#E3D6C3}
 .hero p.lead{color:rgba(244,238,229,.86);max-width:46ch;font-size:1.12rem;font-weight:300}
 .hero .eyebrow{color:var(--wg-gold)}
 .hero-meta{display:flex;gap:2.5rem;margin-top:2rem;flex-wrap:wrap}
-.hero-meta div{border-left:1px solid rgba(200,167,125,.6);padding-left:1rem}
+.hero-meta div{border-left:1px solid rgba(214,198,174,.6);padding-left:1rem}
 .hero-meta strong{display:block;font-family:var(--font-display);font-size:1.9rem;font-weight:400;line-height:1}
 .hero-meta span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,238,229,.7)}
 .hero-caption{position:absolute;right:clamp(1rem,3vw,2.5rem);bottom:calc(clamp(7.5rem,14vw,10rem) - .25rem);font-size:.72rem;color:rgba(244,238,229,.7);letter-spacing:.06em;text-align:right;max-width:240px}
@@ -423,7 +421,7 @@ body.is-home main#sfMain{margin-top:calc(var(--header-h) * -1)}
 .filter-group h6{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wg-grey);margin-bottom:.75rem;font-weight:700}
 .filter-group .form-check{margin-bottom:.35rem;font-size:.92rem}
 .form-check-input:checked{background-color:var(--wg-forest);border-color:var(--wg-forest)}
-.form-check-input:focus{box-shadow:0 0 0 3px rgba(200,167,125,.28);border-color:var(--wg-gold)}
+.form-check-input:focus{box-shadow:0 0 0 3px rgba(214,198,174,.28);border-color:var(--wg-gold)}
 .seg{display:flex;border:1px solid var(--wg-stone-2);background:#fff}
 .seg button{flex:1;border:0;background:none;padding:.45rem 0;font-size:.85rem;font-weight:500;color:var(--wg-ink)}
 .seg button+button{border-left:1px solid var(--wg-stone)}
@@ -470,7 +468,7 @@ body.is-home main#sfMain{margin-top:calc(var(--header-h) * -1)}
 .sf-dd-menu .dropdown-item:active strong,.sf-dd-menu .dropdown-item:active small,.sf-dd-menu .dropdown-item:active>i{color:#fff}
 .btn-join,.btn-team,.btn-team-light{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap;font-size:.86rem;font-weight:600;padding:.5rem .95rem;border-radius:var(--radius-sm)}
 .btn-join{background:var(--wg-gold);border:1px solid var(--wg-gold);color:var(--wg-forest-900)}
-.btn-join:hover,.btn-join:focus-visible{background:#D4B892;border-color:#D4B892;color:var(--wg-forest-900)}
+.btn-join:hover,.btn-join:focus-visible{background:#E3D6C3;border-color:#E3D6C3;color:var(--wg-forest-900)}
 .btn-team{background:transparent;border:1px solid var(--wg-forest);color:var(--wg-forest)}
 .btn-team:hover,.btn-team:focus-visible{background:var(--wg-forest);color:var(--wg-ivory)}
 .btn-team-light{background:transparent;border:1px solid rgba(244,238,229,.45);color:var(--wg-ivory)}
@@ -498,10 +496,10 @@ body.is-home .sf-header:not(.is-scrolled) .btn-team:hover{background:var(--wg-iv
 .vp-cta-btn span{overflow:hidden;text-overflow:ellipsis}
 .vp-cta-btn .ext{margin-left:auto;font-size:.7rem;opacity:.7;flex:none}
 .vp-cta-btn.join{background:var(--wg-gold);color:var(--wg-forest-900);border:1px solid var(--wg-gold)}
-.vp-cta-btn.join:hover{background:#D4B892;border-color:#D4B892;color:var(--wg-forest-900)}
+.vp-cta-btn.join:hover{background:#E3D6C3;border-color:#E3D6C3;color:var(--wg-forest-900)}
 .vp-cta-btn.team{background:transparent;color:var(--wg-ivory);border:1px solid rgba(244,238,229,.28)}
 .vp-cta-btn.team:hover{border-color:var(--wg-gold);color:#fff;background:rgba(244,238,229,.05)}
-.vp-cta-btn:focus-visible{outline:2px solid #304C3E;outline-offset:2px}
+.vp-cta-btn:focus-visible{outline:2px solid #7B2D3B;outline-offset:2px}
 body.sb-collapsed .vp-cta{margin:.25rem .6rem .5rem}
 body.sb-collapsed .vp-cta-btn{justify-content:center;padding:.6rem 0}
 body.sb-collapsed .vp-cta-btn span,body.sb-collapsed .vp-cta-btn .ext{display:none}
@@ -510,7 +508,7 @@ body.sb-collapsed .vp-cta-btn span,body.sb-collapsed .vp-cta-btn .ext{display:no
 .team-topic{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;border:1px solid var(--wg-stone-2);border-radius:var(--radius);color:var(--wg-ink);background:#fff;font-weight:600;font-size:.92rem;transition:border-color .2s,box-shadow .2s}
 .team-topic>i:first-child{color:var(--wg-forest);font-size:1.1rem}
 .team-topic .ext{margin-left:auto;font-size:.72rem;color:var(--wg-grey)}
-.team-topic:hover{border-color:#304C3E;box-shadow:0 0 0 1px #304C3E inset;color:var(--wg-ink)}
+.team-topic:hover{border-color:#7B2D3B;box-shadow:0 0 0 1px #7B2D3B inset;color:var(--wg-ink)}
 @media (max-width:575.98px){.team-topics{grid-template-columns:1fr}}
 .footer-btn{background:none;border:0;padding:0;color:rgba(244,238,229,.7);font-size:inherit}
 .footer-btn:hover{color:var(--wg-gold)}
@@ -582,7 +580,7 @@ body.sb-collapsed .vp-cta-btn span,body.sb-collapsed .vp-cta-btn .ext{display:no
 .cs-ongoing{background:var(--wg-amber-100);color:var(--wg-amber)}
 .cs-upcoming{background:#fff;color:var(--wg-forest);border:1px solid var(--wg-forest)}
 .cs-concept{background:var(--wg-gold-100);color:var(--wg-gold-600);border:1px dashed var(--wg-gold)}
-.lb-capability{background:var(--wg-sage-100);color:#4A5A4F;border:1px solid var(--wg-sage)}
+.lb-capability{background:var(--wg-sage-100);color:#6E3A44;border:1px solid var(--wg-sage)}
 .lb-draft{background:var(--wg-stone);color:var(--wg-grey)}
 .lb-published{background:var(--wg-forest-100);color:var(--wg-forest)}
 
@@ -617,7 +615,7 @@ body.sb-collapsed .vp-cta-btn span,body.sb-collapsed .vp-cta-btn .ext{display:no
 .media-strip button img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .media-strip button:hover img{transform:scale(1.06)}
 .media-strip .label{position:absolute;left:.4rem;bottom:.4rem;font-size:.6rem;padding:.22rem .4rem}
-.render-note{display:flex;gap:.6rem;align-items:flex-start;padding:.8rem 1rem;background:var(--wg-gold-100);border-left:2px solid var(--wg-gold);font-size:.84rem;color:#5d4c2c}
+.render-note{display:flex;gap:.6rem;align-items:flex-start;padding:.8rem 1rem;background:var(--wg-gold-100);border-left:2px solid var(--wg-gold);font-size:.84rem;color:#5e5040}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:3rem;align-items:start}
 .detail-section{padding:2.5rem 0;border-bottom:1px solid var(--wg-stone)}
 .detail-section:first-child{padding-top:1rem}
@@ -691,7 +689,7 @@ body.sb-collapsed .vp-cta-btn span,body.sb-collapsed .vp-cta-btn .ext{display:no
 .co-stats strong{font-family:var(--font-display);font-size:1.4rem;font-weight:500;display:block;line-height:1}
 .co-stats span{color:var(--wg-grey);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
 .co-mini{background:rgba(244,238,229,.04);border:1px solid rgba(244,238,229,.14);color:var(--wg-ivory);display:flex;flex-direction:column;transition:background .3s,border-color .3s;height:100%}
-.co-mini:hover{background:rgba(244,238,229,.08);border-color:rgba(200,167,125,.6);color:var(--wg-ivory)}
+.co-mini:hover{background:rgba(244,238,229,.08);border-color:rgba(214,198,174,.6);color:var(--wg-ivory)}
 .co-mini .cm-media{position:relative;aspect-ratio:16/10;overflow:hidden}
 .co-mini .cm-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .co-mini:hover .cm-media img{transform:scale(1.05)}
@@ -768,7 +766,7 @@ body.in-portal #storefrontApp{display:none}
 .vp-sb-head .brand-word{color:var(--wg-ivory);font-size:1.35rem}
 .vp-sb-head small{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wg-gold);display:block;margin-top:2px;font-family:var(--font-sans)}
 .vp-tenant{margin:1rem 1rem .5rem;padding:.75rem;border:1px solid rgba(244,238,229,.1);display:flex;align-items:center;gap:.7rem;background:rgba(244,238,229,.03);overflow:hidden;width:calc(100% - 2rem);text-align:left;color:inherit}
-.vp-tenant:hover{border-color:rgba(200,167,125,.5)}
+.vp-tenant:hover{border-color:rgba(214,198,174,.5)}
 .vp-tenant img{width:38px;height:38px;flex:none}
 .vp-tenant .t-name{color:#fff;font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vp-tenant .t-type{font-size:.7rem;color:rgba(244,238,229,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -778,7 +776,7 @@ body.in-portal #storefrontApp{display:none}
 .vp-link i{font-size:1.08rem;width:20px;text-align:center;flex:none;display:inline-block;transform-origin:50% 60%}
 .vp-link:hover{background:rgba(244,238,229,.06);color:#fff}
 .vp-link:hover i{animation:wgWiggle .5s ease}
-.vp-link.active{background:rgba(200,167,125,.14);color:#fff}
+.vp-link.active{background:rgba(214,198,174,.14);color:#fff}
 .vp-link.active i{color:var(--wg-gold)}
 .vp-link::before{content:"";position:absolute;left:-.6rem;top:20%;bottom:20%;width:3px;background:var(--wg-gold);border-radius:0 3px 3px 0;transform:scaleY(0);transition:transform .35s var(--ease)}
 .vp-link.active::before{transform:scaleY(1)}
@@ -826,7 +824,7 @@ body.in-portal #storefrontApp{display:none}
 .kpi .k-icon.gold{background:var(--wg-gold-100);color:var(--wg-gold-600)}
 .kpi .k-icon.amber{background:var(--wg-amber-100);color:var(--wg-amber)}
 .kpi .k-icon.red{background:var(--wg-danger-100);color:var(--wg-danger)}
-.kpi .k-icon.sage{background:var(--wg-sage-100);color:#4A5A4F}
+.kpi .k-icon.sage{background:var(--wg-sage-100);color:#6E3A44}
 .kpi .k-value{font-size:1.85rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .kpi .k-sub{font-size:.76rem;color:var(--wg-grey)}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
@@ -874,7 +872,7 @@ body.in-portal #storefrontApp{display:none}
 .pick-grid label{position:relative;cursor:pointer;display:block}
 .pick-grid input{position:absolute;opacity:0;pointer-events:none}
 .pick-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid transparent;border-radius:var(--radius)}
-.pick-grid input:checked+img{border-color:var(--wg-gold);box-shadow:0 0 0 2px rgba(200,167,125,.35)}
+.pick-grid input:checked+img{border-color:var(--wg-gold);box-shadow:0 0 0 2px rgba(214,198,174,.35)}
 .pick-grid input:checked~.pick-check{display:grid}
 .pick-grid input:focus-visible+img{outline:2px solid var(--wg-forest)}
 .pick-check{display:none;position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--wg-gold);color:var(--wg-forest-900);place-items:center;font-size:.8rem}
@@ -947,16 +945,16 @@ body.sb-collapsed .vp-nav-label{height:.75rem;padding:0}
 .dropdown-item.text-danger:active{background:var(--wg-danger);color:#fff!important}
 .pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:600;padding:.2rem .55rem;border-radius:20px;white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.pill-new,.pill-pending{background:#F6EEDC;color:#8A6420}
-.pill-contacted,.pill-confirmed{background:#E6EBE3;color:#304C3E}
-.pill-quotation-requested{background:#EEE8DA;color:#6B5A36}
-.pill-negotiating{background:#EDF0EA;color:#4A5A4F}
-.pill-converted,.pill-completed{background:#DDE5D9;color:#304C3E}
+.pill-new,.pill-pending{background:#F2ECE2;color:#7A6A55}
+.pill-contacted,.pill-confirmed{background:#F3E4E7;color:#7B2D3B}
+.pill-quotation-requested{background:#EEE8DA;color:#6E5F4C}
+.pill-negotiating{background:#F4ECED;color:#6E3A44}
+.pill-converted,.pill-completed{background:#EEDDE0;color:#7B2D3B}
 .pill-closed,.pill-cancelled{background:#EDEBE7;color:#706B64}
-.pill-available{background:#DDE5D9;color:#304C3E}
-.pill-reserved{background:#F6EEDC;color:#8A6420}
+.pill-available{background:#EEDDE0;color:#7B2D3B}
+.pill-reserved{background:#F2ECE2;color:#7A6A55}
 .pill-sold{background:#F6E4DF;color:#A2432F}
-.pill-published{background:#E6EBE3;color:#304C3E}
+.pill-published{background:#F3E4E7;color:#7B2D3B}
 .pill-draft{background:#EDEBE7;color:#706B64}
 .avail-select{font-size:.8rem;padding:.25rem 1.8rem .25rem .55rem;width:auto;min-width:118px}
 .amen-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem .75rem}
@@ -1132,7 +1130,7 @@ body.sb-collapsed .vp-nav-label{height:.75rem;padding:0}
 .pc-foot .vendor-mini .vm-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--wg-ink)}
 .pc-foot .vendor-mini .vm-type{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wg-gold-600)}
 .pc-foot .vendor-mini .vm-type.is-developer{color:var(--wg-forest)}
-.pc-garden{display:inline-flex;align-items:center;gap:.3rem;margin-left:.5rem;padding-left:.5rem;border-left:1px solid var(--wg-stone);color:#4E6B4A}
+.pc-garden{display:inline-flex;align-items:center;gap:.3rem;margin-left:.5rem;padding-left:.5rem;border-left:1px solid var(--wg-stone);color:#7B2D3B}
 
 /* Condominiums or homes chooser */
 .kind-split{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
@@ -1142,7 +1140,7 @@ body.sb-collapsed .vp-nav-label{height:.75rem;padding:0}
 .kind-tile:hover{color:#fff}
 .kind-tile:hover>img{transform:scale(1.04)}
 .kind-tile .kt-body{padding:2rem;max-width:34rem}
-.kind-tile .small-caps{color:#D9C29A}
+.kind-tile .small-caps{color:#E3D6C3}
 .kind-tile h3{color:#fff;font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:500;margin:.5rem 0}
 .kind-tile p{color:rgba(244,238,229,.82);margin-bottom:1rem}
 .kt-stats{display:flex;gap:1.5rem;margin-bottom:1.25rem;font-size:.9rem;color:rgba(244,238,229,.85)}
@@ -1361,7 +1359,7 @@ img,svg,video{max-width:100%}
   .tb-icon{min-width:40px;min-height:40px}
 }
 
-/* Dashboard typography: Manrope for every word, number and capital; page titles use the heading face (brand section) */
+/* Dashboard typography: Arial for every word, number and capital */
 #portalApp,#portalApp *:not(.bi):not([class^="bi-"]):not([class*=" bi-"]){font-family:var(--font-sans)!important}
 #portalApp ::placeholder{font-family:var(--font-sans)}
 #portalApp .vp-nav-label,#portalApp .wg-table thead th,#portalApp .small-caps,#portalApp .kpi .k-label,#portalApp .form-section-title,#portalApp .label,#portalApp .detail-list dt{letter-spacing:.03em}
@@ -1417,12 +1415,12 @@ img,svg,video{max-width:100%}
 .team-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
 .team-faces .tf{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem}
 .team-faces small{color:var(--wg-grey)}
-.welcome-card{border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -18px rgba(48,76,62,.45)}
+.welcome-card{border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -18px rgba(123,45,59,.45)}
 .welcome-card code{color:var(--wg-forest);font-weight:600}
 .wc-icon{width:44px;height:44px;border-radius:50%;background:var(--wg-forest);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;flex:none}
 /* onboarding */
-.onb-cta{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -18px rgba(48,76,62,.45);border-radius:var(--radius-lg);color:var(--wg-ink);text-decoration:none}
-.onb-cta:hover{box-shadow:0 14px 32px -16px rgba(48,76,62,.55);color:var(--wg-ink)}
+.onb-cta{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -18px rgba(123,45,59,.45);border-radius:var(--radius-lg);color:var(--wg-ink);text-decoration:none}
+.onb-cta:hover{box-shadow:0 14px 32px -16px rgba(123,45,59,.55);color:var(--wg-ink)}
 .onb-cta>.onb-cta-icon{width:40px;height:40px;border-radius:50%;background:var(--wg-forest);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none}
 .onb-cta strong{display:block}.onb-cta small{display:block;color:var(--wg-grey);font-size:.8rem}
 .onb-head h1{font-size:clamp(1.6rem,3vw,2.1rem);margin:.35rem 0 .9rem}
@@ -1464,7 +1462,7 @@ img,svg,video{max-width:100%}
 .rep-banner .rb-x{background:none;border:0;color:rgba(244,238,229,.8);width:32px;height:32px;flex:none}
 .ap-rep{display:flex;align-items:center;gap:.7rem;border:1px solid var(--wg-stone);background:var(--wg-ivory);border-radius:var(--radius-lg);padding:.65rem .75rem;margin:.75rem 0}
 .rep-hero{background:var(--wg-forest-900);color:var(--wg-ivory);padding:2.5rem 0 3.5rem;position:relative;overflow:hidden}
-.rep-hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(200,167,125,.25);pointer-events:none}
+.rep-hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(214,198,174,.25);pointer-events:none}
 .rep-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:3rem;align-items:center;margin-top:1.5rem}
 .rep-photo{position:relative}
 .rep-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:4px solid var(--wg-gold);background:var(--wg-forest)}
@@ -1509,11 +1507,11 @@ img,svg,video{max-width:100%}
 .demo-tag.sb{background:rgba(244,238,229,.1);color:rgba(244,238,229,.85);margin-top:.35rem;font-size:.62rem}
 .vp-tenant .t-text{display:flex;flex-direction:column;align-items:flex-start}
 body.sb-collapsed .demo-tag.sb{display:none}
-.demo-note{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -20px rgba(48,76,62,.45);border-radius:var(--radius-lg);padding:.8rem .95rem;font-size:.86rem}
+.demo-note{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -20px rgba(123,45,59,.45);border-radius:var(--radius-lg);padding:.8rem .95rem;font-size:.86rem}
 .demo-note>i{width:30px;height:30px;border-radius:50%;background:var(--wg-forest);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .danger-zone{border-color:rgba(162,67,47,.45)}
 .danger-zone .vp-card-head h3{color:var(--wg-danger)}
-.terms-key{border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -20px rgba(48,76,62,.45);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-bottom:2rem}
+.terms-key{border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -20px rgba(123,45,59,.45);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-bottom:2rem}
 .terms-key .tk-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
 .terms-key .tk-head i{width:32px;height:32px;border-radius:50%;background:var(--wg-forest);color:#fff;display:inline-flex;align-items:center;justify-content:center}
 .terms-key ul{margin:0;padding-left:1.1rem}.terms-key li{margin-bottom:.4rem}
@@ -1543,7 +1541,7 @@ body.sb-collapsed .demo-tag.sb{display:none}
 .vid-credit{display:flex;gap:.4rem;align-items:flex-start;font-size:.76rem;color:var(--wg-grey);line-height:1.45;margin:0}
 .vid-credit .bi-youtube{color:#c4302b;font-size:.9rem;line-height:1.2;flex:none}
 .vid-credit a{color:var(--wg-ink);text-decoration:underline}
-.vid-caution{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -22px rgba(48,76,62,.45);border-radius:var(--radius-lg);padding:.7rem .9rem;font-size:.85rem;margin-bottom:1.25rem}
+.vid-caution{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--wg-forest);background:#fff;box-shadow:0 10px 28px -22px rgba(123,45,59,.45);border-radius:var(--radius-lg);padding:.7rem .9rem;font-size:.85rem;margin-bottom:1.25rem}
 .vid-caution>i{color:var(--wg-forest);font-size:1.05rem;line-height:1.3}
 .vid-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--radius);overflow:hidden}
 .vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -1558,7 +1556,7 @@ body.sb-collapsed .demo-tag.sb{display:none}
 @media (max-width:1199.98px){ .vid-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:767.98px){ .vl-over p{font-size:.78rem} .vid-play{width:50px;height:50px;font-size:1.5rem} }
 
-/* Typefaces. Manrope for interface text, numbers, form controls and tables; DM Serif Display only for headings (below) */
+/* Typeface: Arial for everything, headings, text, numbers, form controls and tables */
 html,body,h3,h4,h5,h6,p,a,span,div,li,td,th,label,small,strong,em,b,i:not(.bi),dt,dd,
 input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-select{font-family:var(--font-sans)}
 @media (max-width:767.98px){.sf-actions .hide-md{display:none!important}}
@@ -1569,8 +1567,8 @@ input,select,textarea,button,option,code,kbd,samp,pre,.btn,.form-control,.form-s
 /* =====================================================================
    17. BRAND IDENTITY: "Own the dream. Find your peace."
    Garnet for desire (primary actions, active states, prices, saved),
-   Sanctuary Green for calm (secondary actions, selections, trust),
-   Champagne for restrained accents, Charcoal for text and deep surfaces.
+   Maroon for calm (secondary actions, selections, trust),
+   Beige for restrained accents, Charcoal for text and deep surfaces.
    Styling only: no layout, content or behaviour changes.
    ===================================================================== */
 body{font-family:var(--font-body);line-height:1.65}
@@ -1583,7 +1581,7 @@ h1,h2,.h1,.h2,.font-display,.display-title,.page-head h1,.hero h1,.modal-title,.
 h2.h3,h2.h4,h2.h5,h2.h6,.h3.font-display{letter-spacing:0}
 .brand-word{letter-spacing:.005em}
 .lead-wg{line-height:1.75}
-/* Manrope for property titles, prices, statistics, navigation and metadata */
+/* Property titles, prices, statistics, navigation and metadata */
 .pc-title,.dev-card h3,.co-card h3,.cap-card h3,.proj-card h3,.co-mini h3,.fd-stats strong,.co-stats strong,
 .bt-tile span,.action-panel .price,.price,.mobile-nav .m-link{font-family:var(--font-body);letter-spacing:-.01em}
 .pc-title,.dev-card h3,.co-card h3,.cap-card h3,.proj-card h3,.co-mini h3{font-weight:700}
@@ -1596,15 +1594,15 @@ h2.h3,h2.h4,h2.h5,h2.h6,.h3.font-display{letter-spacing:0}
 .eyebrow{font-family:var(--font-body);font-weight:700;color:var(--wg-garnet)}
 .small-caps,.price-from,.label{font-family:var(--font-body)}
 .italic-accent{color:var(--wg-gold)}
-.hero h1 em{color:#DCC39F}
+.hero h1 em{color:#E3D6C3}
 #portalApp#portalApp .vp-pagehead h1,#portalApp#portalApp h1.font-display,#portalApp#portalApp .onb h1,#portalApp#portalApp .login-art blockquote{font-family:var(--font-heading)!important;font-weight:400!important;letter-spacing:0!important}
 #portalApp#portalApp .brand-word{font-family:var(--font-heading)!important;font-weight:400!important}
 
 /* Links and focus */
 a:hover{color:var(--wg-garnet)}
 :focus-visible{outline:2px solid var(--wg-forest);outline-offset:2px}
-.btn:focus-visible,.form-control:focus,.form-select:focus{box-shadow:0 0 0 3px rgba(48,76,62,.2)!important;border-color:var(--wg-forest)!important}
-.form-check-input:focus{box-shadow:0 0 0 3px rgba(48,76,62,.2);border-color:var(--wg-forest)}
+.btn:focus-visible,.form-control:focus,.form-select:focus{box-shadow:0 0 0 3px rgba(123,45,59,.2)!important;border-color:var(--wg-forest)!important}
+.form-check-input:focus{box-shadow:0 0 0 3px rgba(123,45,59,.2);border-color:var(--wg-forest)}
 .form-check-input:checked{background-color:var(--wg-forest);border-color:var(--wg-forest)}
 .skip-link{background:var(--wg-garnet);border-radius:var(--radius-button)}
 
@@ -1616,7 +1614,7 @@ a:hover{color:var(--wg-garnet)}
 .btn-outline-wg{border-color:var(--wg-forest);color:var(--wg-forest)}
 .btn-outline-wg:hover,.btn-outline-wg:focus{background:var(--wg-forest);border-color:var(--wg-forest);color:var(--wg-ivory)}
 .btn-gold{background:var(--wg-gold);border-color:var(--wg-gold);color:var(--wg-ink)}
-.btn-gold:hover,.btn-gold:focus{background:#D4B892;border-color:#D4B892;color:var(--wg-ink)}
+.btn-gold:hover,.btn-gold:focus{background:#E3D6C3;border-color:#E3D6C3;color:var(--wg-ink)}
 .btn-outline-light-wg:hover{color:var(--wg-ink)}
 .btn-line{color:var(--wg-forest);border-bottom-color:var(--wg-gold)}
 .btn-line:hover{color:var(--wg-garnet);border-bottom-color:var(--wg-garnet)}
@@ -1624,7 +1622,7 @@ a:hover{color:var(--wg-garnet)}
 .btn-join:hover,.btn-join:focus-visible{background:var(--wg-garnet-700);border-color:var(--wg-garnet-700);color:#fff}
 .btn-team,.btn-team-light{border-radius:var(--radius-button)}
 .sf-footer .btn-join,.sf-footer a.btn-join{background:var(--wg-gold);border-color:var(--wg-gold);color:var(--wg-ink)}
-.sf-footer .btn-join:hover,.sf-footer a.btn-join:hover{background:#D4B892;border-color:#D4B892;color:var(--wg-ink)}
+.sf-footer .btn-join:hover,.sf-footer a.btn-join:hover{background:#E3D6C3;border-color:#E3D6C3;color:var(--wg-ink)}
 .mobile-nav .mn-cta .btn{border-radius:var(--radius-button)}
 
 /* Header and navigation */
@@ -1691,7 +1689,7 @@ body.is-home .sf-header:not(.is-scrolled) .sf-nav-link.active,body.is-home .sf-h
 .vp-link::before{background:var(--wg-gold)}
 .vp-cta-btn{border-radius:var(--radius-button)}
 .vp-cta-btn.join{background:var(--wg-gold);border-color:var(--wg-gold);color:var(--wg-ink)}
-.vp-cta-btn.join:hover{background:#D4B892;border-color:#D4B892;color:var(--wg-ink)}
+.vp-cta-btn.join:hover{background:#E3D6C3;border-color:#E3D6C3;color:var(--wg-ink)}
 .vp-card{border-radius:var(--radius-card)}
 .perf-bar span{background:var(--wg-garnet)}
 /* round 2 */
@@ -1704,11 +1702,15 @@ h1 :is(em,span,strong,b,a,small,i:not(.bi)),h2 :is(em,span,strong,b,a,small,i:no
 :is(.sf-footer,.vp-sidebar,.hero,.co-hero,.login-art,.rep-hero,.rep-banner,.sub-band,.build-band,.cat-tile,.loc-card,.kind-tile,.bt-tile,.co-mini,.bg-forest,.seat-banner) .eyebrow{color:var(--wg-gold)}
 .step .num{color:var(--wg-gold-600)}
 code{color:var(--wg-garnet)}
-/* Numbers use the paragraph font (Manrope) on every page */
+/* Numbers use Arial on every page */
 .hero-meta strong,.step .num,h1>span.text-gold{font-family:var(--font-body);letter-spacing:-.02em}
 .hero-meta strong{font-weight:700}
 .step .num{font-weight:600}
 h1>span.text-gold{font-weight:600}
+
+/* Arial everywhere, icons excepted */
+h1,h2,.h1,.h2,.font-display,.display-title,.brand-word,.modal-title,.offcanvas-title{font-weight:700!important;letter-spacing:-.01em}
+*:not(.bi):not([class^="bi-"]):not([class*=" bi-"]){font-family:Arial, "Liberation Sans", Arimo, Helvetica, sans-serif!important}
 </style>
 </head>
 <body>
@@ -1727,7 +1729,7 @@ h1>span.text-gold{font-weight:600}
   <header class="sf-header" id="sfHeader">
     <div class="container-wg w-100 d-flex align-items-center gap-3">
       <a href="#/" class="brand" aria-label="WeGaat home">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" fill="none" stroke="#C8A77D"/><path d="M8 12l5.5 17L20 16l6.5 13L32 12" fill="none" stroke="#C8A77D" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" fill="none" stroke="#D6C6AE"/><path d="M8 12l5.5 17L20 16l6.5 13L32 12" fill="none" stroke="#D6C6AE" stroke-width="2.2" stroke-linejoin="round"/></svg>
         <span class="brand-word">We<span>G</span>aat</span>
       </a>
       <nav aria-label="Primary" class="flex-grow-1 d-flex">
@@ -1823,7 +1825,7 @@ h1>span.text-gold{font-weight:600}
   <div id="portalWorkspace" hidden>
     <aside class="vp-sidebar" id="vpSidebar" aria-label="Vendor navigation">
       <div class="vp-sb-head">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" style="width:30px;height:30px;flex:none"><rect x=".5" y=".5" width="39" height="39" fill="none" stroke="#C8A77D"/><path d="M8 12l5.5 17L20 16l6.5 13L32 12" fill="none" stroke="#C8A77D" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" style="width:30px;height:30px;flex:none"><rect x=".5" y=".5" width="39" height="39" fill="none" stroke="#D6C6AE"/><path d="M8 12l5.5 17L20 16l6.5 13L32 12" fill="none" stroke="#D6C6AE" stroke-width="2.2" stroke-linejoin="round"/></svg>
         <div class="brand-text"><span class="brand-word">We<span>G</span>aat</span><small>Vendor Portal</small></div>
       </div>
       <button class="vp-tenant" id="vpTenant" data-action="switch-tenant" title="Switch vendor account"></button>
@@ -2267,7 +2269,7 @@ const Fmt = {
 const Gen = (() => {
   const cache = new Map();
   const uri = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  const INK = '#17221F', FOREST = '#173D36', GOLD = '#B89A62', PAPER = '#FBF9F5', STONE = '#E8E2D8', SAGE = '#87968A';
+  const INK = '#302E2B', FOREST = '#651F35', GOLD = '#CBB89C', PAPER = '#FBF9F5', STONE = '#E8E2D8', SAGE = '#A07A80';
   const t = (x, y, s, size = 13, extra = '') => `<text x="${x}" y="${y}" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="${size}" fill="${INK}" text-anchor="middle" ${extra}>${esc(s)}</text>`;
 
   function logo({ text = 'W', bg = FOREST, fg = GOLD, ring = true } = {}) {
@@ -2279,7 +2281,7 @@ const Gen = (() => {
   }
 
   function avatar(name) {
-    const palette = ['#173D36', '#87968A', '#B89A62', '#17221F', '#5E6E62'];
+    const palette = ['#651F35', '#A07A80', '#CBB89C', '#302E2B', '#8C5F68'];
     const bg = palette[hashStr(name) % palette.length];
     return logo({ text: Fmt.initials(name), bg, fg: '#F7F4ED', ring: false });
   }
@@ -2383,7 +2385,7 @@ const Gen = (() => {
       <text x="40" y="58" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="11" fill="${INK}" fill-opacity=".6" letter-spacing="1.5">ILLUSTRATIVE SITE PLAN · NOT TO SCALE</text>
       <path d="M50 80 L760 90 L750 480 L60 470 Z" fill="#F1EDE3" stroke="${INK}" stroke-width="2" stroke-dasharray="10 6"/>
       ${trees}${b}
-      <rect x="520" y="330" width="170" height="56" rx="26" fill="#CFE0DC" stroke="${FOREST}" stroke-width="1.5"/>${t(605, 363, 'POOL DECK', 11, 'font-weight="700" letter-spacing="1.5"')}
+      <rect x="520" y="330" width="170" height="56" rx="26" fill="#E8DED0" stroke="${FOREST}" stroke-width="1.5"/>${t(605, 363, 'POOL DECK', 11, 'font-weight="700" letter-spacing="1.5"')}
       ${bays}${t(360, 470, 'RESIDENT PARKING', 10, 'fill-opacity=".6" letter-spacing="1.5"')}
       <rect x="0" y="500" width="800" height="54" fill="#DDD6C9"/><line x1="0" y1="527" x2="800" y2="527" stroke="#fff" stroke-width="2" stroke-dasharray="22 16"/>${t(400, 575, 'ACCESS ROAD', 11, 'fill-opacity=".6" letter-spacing="2"')}
       <path d="M90 470 L90 500 M130 470 L130 500" stroke="${GOLD}" stroke-width="3"/>${t(110, 494, 'GATE', 9, 'font-weight="700"')}
@@ -2403,7 +2405,7 @@ const Gen = (() => {
     let w = '';
     for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) {
       const cw = W / cols, x = X + c * cw + cw * .18, y = top + f * fh + fh * .22;
-      w += `<rect x="${x}" y="${y}" width="${cw * .64}" height="${fh * .56}" fill="#EAF0EE" stroke="${INK}" stroke-width="1"/>`;
+      w += `<rect x="${x}" y="${y}" width="${cw * .64}" height="${fh * .56}" fill="#F3EEE8" stroke="${INK}" stroke-width="1"/>`;
       if (R() > .7) w += `<line x1="${x - 4}" y1="${y + fh * .62}" x2="${x + cw * .64 + 4}" y2="${y + fh * .62}" stroke="${INK}" stroke-width="2"/>`;
     }
     let fl = '';
@@ -2446,7 +2448,7 @@ const Gen = (() => {
     const hw = 230 + R() * 60, hh = 150 + R() * 30, hx = PX + 60 + R() * 40, hy = PY + 70;
     let trees = '';
     for (let i = 0; i < 14; i++) { const x = PX + 20 + R() * (PW - 40), y = PY + 20 + R() * (PH - 40); if (x > hx - 20 && x < hx + hw + 20 && y > hy - 20 && y < hy + hh + 20) continue; if (x > PX + 30 && x < PX + 130 && y > hy + hh) continue; trees += `<circle cx="${x}" cy="${y}" r="${9 + R() * 10}" fill="${SAGE}" fill-opacity=".45" stroke="${SAGE}"/>`; }
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><pattern id="lawn" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#DCE6D7"/><path d="M0 8L8 0" stroke="#B9CDB2" stroke-width="1"/></pattern></defs>
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><pattern id="lawn" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#EFE6DA"/><path d="M0 8L8 0" stroke="#DCCDB8" stroke-width="1"/></pattern></defs>
       <rect width="800" height="600" fill="${PAPER}"/>
       <text x="40" y="40" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="22" fill="${FOREST}">${esc(title)}</text>
       <text x="40" y="58" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="11" fill="${INK}" fill-opacity=".6" letter-spacing="1.5">PLOT PLAN · ${esc(plot.toUpperCase())} · ILLUSTRATIVE, NOT TO SCALE</text>
@@ -2461,7 +2463,7 @@ const Gen = (() => {
       ${t(hx + hw / 2, hy + hh + 18, 'VERANDAH', 9, 'fill-opacity=".6" letter-spacing="1.5"')}
       <rect x="${PX + PW - 120}" y="${PY + 18}" width="100" height="62" fill="#fff" stroke="${INK}" stroke-width="2"/>${t(PX + PW - 70, PY + 54, "BOYS' QUARTERS", 9, 'font-weight="700"')}
       <rect x="${PX + 30}" y="${hy + hh + 40}" width="100" height="60" fill="none" stroke="${INK}" stroke-opacity=".5" stroke-dasharray="4 4"/>${t(PX + 80, hy + hh + 74, 'PARKING', 9, 'fill-opacity=".7" letter-spacing="1.5"')}
-      <text x="${PX + PW - 120}" y="${PY + PH - 40}" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#4E6B4A" text-anchor="middle">GARDEN</text>
+      <text x="${PX + PW - 120}" y="${PY + PH - 40}" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#7B2D3B" text-anchor="middle">GARDEN</text>
       <rect x="0" y="${PY + PH + 34}" width="800" height="40" fill="#DDD6C9"/>${t(400, PY + PH + 58, 'ACCESS ROAD', 10, 'fill-opacity=".6" letter-spacing="2"')}
       <g transform="translate(730 40)"><circle r="16" fill="none" stroke="${INK}"/><path d="M0 -12 L6 8 L0 4 L-6 8 Z" fill="${GOLD}"/></g>
     </svg>`;
@@ -2477,7 +2479,7 @@ const Gen = (() => {
     const S = 18, CX = 430, CY = 250;
     const P = (x, y, z = 0) => [CX + (x - y) * 0.866 * S, CY + (x + y) * 0.5 * S - z * S];
     const poly = (pts, fill, extra = '') => `<polygon points="${pts.map(([x, y, z]) => P(x, y, z).map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="${INK}" stroke-width="1" stroke-linejoin="round" ${extra}/>`;
-    const roofs = [['#3B4A45', '#2C3934'], ['#8E553B', '#74432E'], ['#4E5B63', '#3D484F']], [roofA, roofB] = roofs[Math.floor(R() * roofs.length)];
+    const roofs = [['#4A3A3D', '#3A2C2F'], ['#8E553B', '#74432E'], ['#4E5B63', '#3D484F']], [roofA, roofB] = roofs[Math.floor(R() * roofs.length)];
     const WALL_L = '#F4EFE6', WALL_R = '#E3DBCC', GLASS = '#9DB7BF';
     function block(x0, y0, w, d, h, rh) {
       let g = '';
@@ -2493,10 +2495,10 @@ const Gen = (() => {
       g += poly([[x0 + w + o, y0 - o, h], [x0 + w + o, ym, h + rh], [x0 - o, ym, h + rh], [x0 - o, y0 - o, h]], roofB, 'fill-opacity=".0" stroke-opacity=".0"');
       return g;
     }
-    const tree = (x, y, r) => { const [tx, ty] = P(x, y, 0); return `<ellipse cx="${tx + 10}" cy="${ty + 4}" rx="${r * 1.1}" ry="${r * .45}" fill="#000" fill-opacity=".08"/><line x1="${tx}" y1="${ty}" x2="${tx}" y2="${ty - r * 1.2}" stroke="#6B5A45" stroke-width="3"/><circle cx="${tx}" cy="${ty - r * 1.6}" r="${r}" fill="#8FA88A" stroke="#6E8A69"/>`; };
+    const tree = (x, y, r) => { const [tx, ty] = P(x, y, 0); return `<ellipse cx="${tx + 10}" cy="${ty + 4}" rx="${r * 1.1}" ry="${r * .45}" fill="#000" fill-opacity=".08"/><line x1="${tx}" y1="${ty}" x2="${tx}" y2="${ty - r * 1.2}" stroke="#6B5A45" stroke-width="3"/><circle cx="${tx}" cy="${ty - r * 1.6}" r="${r}" fill="#B89AA0" stroke="#8C5F68"/>`; };
     const H = storeys * 3, mainW = 10 + R() * 2, mainD = 7;
     let g = '';
-    g += poly([[-9, -4, 0], [16, -4, 0], [16, 14, 0], [-9, 14, 0]], '#CFDDC8');
+    g += poly([[-9, -4, 0], [16, -4, 0], [16, 14, 0], [-9, 14, 0]], '#E8DED0');
     g += poly([[1.5, 7, 0], [4.8, 7, 0], [4.8, 14, 0], [1.5, 14, 0]], '#E2DCCF');
     g += poly([[-8.6, -3.6, 0], [15.6, -3.6, 0], [15.6, -3.2, 1], [-8.6, -3.2, 1]], '#D8D0C0');
     g += tree(-6, 0, 16) + tree(12, -1, 14);
@@ -2506,7 +2508,7 @@ const Gen = (() => {
     g += tree(13, 9, 15) + tree(-7, 11, 13) + tree(9, 12.5, 11);
     g += poly([[-9, 14, 0], [1.5, 14, 0], [1.5, 14, 1.2], [-9, 14, 1.2]], '#E9E2D4') + poly([[4.8, 14, 0], [16, 14, 0], [16, 14, 1.2], [4.8, 14, 1.2]], '#E9E2D4');
     g += poly([[16, -4, 0], [16, 14, 0], [16, 14, 1.2], [16, -4, 1.2]], '#DCD3C2');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF0EE"/><stop offset="1" stop-color="${PAPER}"/></linearGradient></defs>
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EEE8"/><stop offset="1" stop-color="${PAPER}"/></linearGradient></defs>
       <rect width="800" height="600" fill="url(#sky)"/>
       <text x="40" y="44" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="22" fill="${FOREST}">${esc(title)}</text>
       <text x="40" y="62" font-family="Arial, Liberation Sans, Arimo, Helvetica, sans-serif" font-size="11" fill="${INK}" fill-opacity=".6" letter-spacing="1.5">3D MODEL · ${storeys === 1 ? 'SINGLE STOREY' : storeys + ' STOREYS'} · PROPOSED DESIGN</text>
@@ -2522,7 +2524,7 @@ const Gen = (() => {
     let roads = '';
     for (let i = 0; i < 7; i++) { const y = 40 + R() * 340; roads += `<path d="M-20 ${y} C 200 ${y + (R() - .5) * 160}, 520 ${y + (R() - .5) * 160}, 820 ${y + (R() - .5) * 120}" fill="none" stroke="#fff" stroke-width="${3 + R() * 6}"/>`; }
     for (let i = 0; i < 6; i++) { const x = 40 + R() * 720; roads += `<path d="M${x} -20 C ${x + (R() - .5) * 200} 140, ${x + (R() - .5) * 200} 260, ${x + (R() - .5) * 120} 420" fill="none" stroke="#fff" stroke-width="${2 + R() * 4}"/>`; }
-    const lake = /lake/i.test(loc.landmarks.map(l => l[0]).join()) ? `<path d="M520 400 C 560 300, 700 280, 820 300 L 820 420 Z" fill="#C9DAD5"/>` : '';
+    const lake = /lake/i.test(loc.landmarks.map(l => l[0]).join()) ? `<path d="M520 400 C 560 300, 700 280, 820 300 L 820 420 Z" fill="#E8DED0"/>` : '';
     let blocks = '';
     for (let i = 0; i < 60; i++) blocks += `<rect x="${R() * 800}" y="${R() * 400}" width="${10 + R() * 26}" height="${8 + R() * 20}" fill="#E0D9CB"/>`;
     let marks = '';
@@ -2567,21 +2569,21 @@ const vendorLogo = v => imgSrc(v && v.logo ? v.logo : `gen:logo:${v ? v.id : ''}
 const SEED_SPEC = {
   vendors: [
     { id: 'v-prime', tenantId: 'TN-PRM-7Q2A', businessName: 'Prime Residences', vendorType: 'developer',
-      logoSpec: { text: 'PR', bg: '#173D36', fg: '#B89A62' }, cover: 'glowBalconies',
+      logoSpec: { text: 'PR', bg: '#651F35', fg: '#CBB89C' }, cover: 'glowBalconies',
       tagline: 'Residences of quiet distinction',
       description: 'Prime Residences develops refined, service-led apartment buildings in Kampala\'s most established neighbourhoods. Each project pairs generous floor plans with hotel-grade amenities and meticulous after-sales care.',
       email: 'sales@primeresidences.example', phone: '+256 700 100 201', address: 'Plot 14, Acacia Avenue, Kololo, Kampala',
       website: 'www.primeresidences.example', socials: { instagram: '@primeresidences', linkedin: 'prime-residences', facebook: 'PrimeResidences' },
       locationsServed: ['kololo', 'nakasero', 'naguru'], yearEstablished: 2011, contactPerson: 'Helena Mwesigwa', role: 'Head of Sales', createdAt: daysAgo(720) },
     { id: 'v-ivory', tenantId: 'TN-IVD-3K9B', businessName: 'Ivory Developments', vendorType: 'developer',
-      logoSpec: { text: 'ID', bg: '#F7F4ED', fg: '#173D36' }, cover: 'modernBlock',
+      logoSpec: { text: 'ID', bg: '#F7F4ED', fg: '#651F35' }, cover: 'modernBlock',
       tagline: 'Calm, considered homes for modern families',
       description: 'Ivory Developments creates condominium communities designed around light, landscape and everyday ease, from garden residences in Muyenga to a forthcoming lakeside neighbourhood in Munyonyo.',
       email: 'hello@ivorydevelopments.example', phone: '+256 700 220 310', address: '22 Tank Hill Road, Muyenga, Kampala',
       website: 'www.ivorydevelopments.example', socials: { instagram: '@ivory.dev', linkedin: 'ivory-developments', facebook: '' },
       locationsServed: ['muyenga', 'bugolobi', 'munyonyo'], yearEstablished: 2015, contactPerson: 'Daniel Ssekandi', role: 'Development Director', createdAt: daysAgo(610) },
     { id: 'v-meridian', tenantId: 'TN-MRB-5T1C', businessName: 'Meridian Builders', vendorType: 'construction',
-      logoSpec: { text: 'M', bg: '#17221F', fg: '#B89A62' }, cover: 'glassGrey',
+      logoSpec: { text: 'M', bg: '#302E2B', fg: '#CBB89C' }, cover: 'glassGrey',
       tagline: 'Commercial and multi-storey construction, delivered with precision',
       description: 'Meridian Builders is a general contractor delivering office campuses, retail centres and multi-storey residential buildings. Our in-house design and project management teams take clients from concept through handover.',
       email: 'projects@meridianbuilders.example', phone: '+256 700 330 455', address: 'Meridian House, 5 Industrial Area Road, Kampala',
@@ -2590,7 +2592,7 @@ const SEED_SPEC = {
       specialties: ['Apartment Building Construction', 'Multi-Storey Building Construction', 'Commercial Building Construction', 'Office Complex Construction', 'Shopping Mall Construction', 'Mixed-Use Developments', 'Design and Build', 'Construction Project Management'],
       buildingTypes: ['Apartment buildings', 'Commercial buildings', 'Office complexes', 'Shopping malls', 'Mixed-use developments'] },
     { id: 'v-sterling', tenantId: 'TN-STP-8M4D', businessName: 'Sterling Projects', vendorType: 'hybrid',
-      logoSpec: { text: 'SP', bg: '#B89A62', fg: '#0D221D' }, cover: 'villaCantilever',
+      logoSpec: { text: 'SP', bg: '#CBB89C', fg: '#3A1220' }, cover: 'villaCantilever',
       tagline: 'We develop what we build, and build what we develop',
       description: 'Sterling Projects is a developer-contractor. We design, construct and sell our own apartment buildings, and we build luxury villas and turnkey projects for private clients across Kampala and Entebbe.',
       email: 'enquiries@sterlingprojects.example', phone: '+256 700 440 578', address: 'Sterling Yard, 9 Port Bell Road, Mbuya, Kampala',
@@ -2599,7 +2601,7 @@ const SEED_SPEC = {
       specialties: ['Luxury Home Construction', 'Villa Construction', 'Apartment Building Construction', 'Condominium Construction', 'Design and Build', 'Renovations and Extensions'],
       buildingTypes: ['Luxury villas', 'Residential houses', 'Apartment buildings', 'Condominium complexes'] },
     { id: 'v-atlas', tenantId: 'TN-ATC-2W6E', businessName: 'Atlas Constructors', vendorType: 'construction',
-      logoSpec: { text: 'A', bg: '#87968A', fg: '#FFFFFF' }, cover: 'houseModern',
+      logoSpec: { text: 'A', bg: '#A07A80', fg: '#FFFFFF' }, cover: 'houseModern',
       tagline: 'A new residential builder with a seasoned team',
       description: 'Founded in 2024 by engineers and site managers with more than forty years of combined experience, Atlas Constructors builds modern family homes, villas and residential extensions. We are early in our company journey, so we show you exactly what we can build and how we work.',
       email: 'build@atlasconstructors.example', phone: '+256 700 550 692', address: 'Suite 4, Ntinda Business Centre, Kampala',
@@ -2608,21 +2610,21 @@ const SEED_SPEC = {
       specialties: ['Residential House Construction', 'Luxury Home Construction', 'Villa Construction', 'Renovations and Extensions', 'General Building Contracting'],
       buildingTypes: ['Residential houses', 'Luxury villas'] },
     { id: 'v-oakridge', tenantId: 'TN-OKH-6R3F', businessName: 'Oakridge Homes', vendorType: 'developer',
-      logoSpec: { text: 'OH', bg: '#E8E2D8', fg: '#173D36' }, cover: 'houseBrown',
+      logoSpec: { text: 'OH', bg: '#E8E2D8', fg: '#651F35' }, cover: 'houseBrown',
       tagline: 'Family homes with gardens, in gated communities',
       description: 'Oakridge Homes designs and builds gated estates of two, three and four-bedroom family homes. Every home stands on its own titled plot with a private garden, a walled compound and parking. Buyers can reserve off-plan from 3D models and blueprints, or move straight into a finished home.',
       email: 'homes@oakridgehomes.example', phone: '+256 700 610 744', address: 'Oakridge Sales Pavilion, Kira-Mulawa Road, Kira',
       website: 'www.oakridgehomes.example', socials: { instagram: '@oakridge.homes', linkedin: 'oakridge-homes', facebook: 'OakridgeHomesUG' },
       locationsServed: ['kira', 'mbuya', 'naguru'], yearEstablished: 2014, contactPerson: 'Ruth Akello', role: 'Sales Manager', createdAt: daysAgo(450) },
     { id: 'v-crestline', tenantId: 'TN-CRR-4H8K', businessName: 'Crestline Realty', vendorType: 'agent',
-      logoSpec: { text: 'CR', bg: '#17221F', fg: '#F7F4ED' }, cover: 'homeModernLawn',
+      logoSpec: { text: 'CR', bg: '#302E2B', fg: '#F7F4ED' }, cover: 'homeModernLawn',
       tagline: 'Completed homes and condominiums, ready to move into',
       description: 'Crestline Realty is a property vendor. We sell completed homes and condominium apartments on behalf of their owners, from starter homes in Kira to garden homes on Tank Hill. Every listing is an existing property, photographed as it stands today, with land title checks done before it goes live.',
       email: 'listings@crestlinerealty.example', phone: '+256 700 720 810', address: '3rd Floor, Kisementi Plaza, Kololo, Kampala',
       website: 'www.crestlinerealty.example', socials: { instagram: '@crestline.realty', linkedin: 'crestline-realty', facebook: 'CrestlineRealty' },
       locationsServed: ['muyenga', 'naguru', 'kololo', 'kira', 'bugolobi'], yearEstablished: 2016, contactPerson: 'Brian Ssemwogerere', role: 'Principal Agent', createdAt: daysAgo(400) },
     { id: 'v-willow', tenantId: 'TN-WSP-9J2L', businessName: 'Willow & Stone Properties', vendorType: 'agent',
-      logoSpec: { text: 'WS', bg: '#FFFFFF', fg: '#173D36' }, cover: 'homePalmLawn',
+      logoSpec: { text: 'WS', bg: '#FFFFFF', fg: '#651F35' }, cover: 'homePalmLawn',
       tagline: 'Lakeside homes in Entebbe and Munyonyo',
       description: 'Willow & Stone Properties is an independent vendor for homes along the Lake Victoria shoreline. We sell completed family homes, bungalows and villas, as well as resale condominiums, and we walk every buyer through the title and handover process.',
       email: 'hello@willowstone.example', phone: '+256 700 830 925', address: '14 Church Road, Entebbe',
@@ -5228,7 +5230,7 @@ const PortalViews = {
       const vendors = DB.all('vendors');
       return `<div class="login-shell">
         <div class="login-art">${UI.img(U(register ? 'drafting' : 'darkFacade'), '', 1600)}
-          <a href="#/" class="brand" style="color:var(--wg-ivory)"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" fill="none" stroke="#C8A77D"/><path d="M8 12l5.5 17L20 16l6.5 13L32 12" fill="none" stroke="#C8A77D" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="brand-word" style="color:var(--wg-ivory)">We<span>G</span>aat</span></a>
+          <a href="#/" class="brand" style="color:var(--wg-ivory)"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" fill="none" stroke="#D6C6AE"/><path d="M8 12l5.5 17L20 16l6.5 13L32 12" fill="none" stroke="#D6C6AE" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="brand-word" style="color:var(--wg-ivory)">We<span>G</span>aat</span></a>
           <div><span class="eyebrow">Vendor portal</span><blockquote class="mt-3 mb-3">One workspace for your developments, your projects and every client conversation.</blockquote><p style="color:rgba(244,238,229,.7);max-width:44ch" class="small mb-0">Each vendor works in a separate, tenant-scoped workspace. This prototype uses mock authentication. Choose a demo account to explore.</p></div>
           <a href="#/" class="small" style="color:rgba(244,238,229,.75)"><i class="bi bi-shop me-1"></i>Back to the marketplace</a>
         </div>
@@ -5282,7 +5284,7 @@ const PortalViews = {
         const btn = e.submitter; UI.busy(btn); await UI.later(null, 600);
         const id = 'v-' + slugify(d.businessName).slice(0, 20) + '-' + Math.random().toString(36).slice(2, 5);
         const initials = Fmt.initials(d.businessName);
-        const palette = [['#173D36', '#B89A62'], ['#17221F', '#F7F4ED'], ['#87968A', '#FFFFFF'], ['#B89A62', '#0D221D']][hashStr(id) % 4];
+        const palette = [['#651F35', '#CBB89C'], ['#302E2B', '#F7F4ED'], ['#A07A80', '#FFFFFF'], ['#CBB89C', '#3A1220']][hashStr(id) % 4];
         DB.insert('vendors', { id, tenantId: 'TN-' + initials.padEnd(3, 'X').slice(0, 3) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(), businessName: d.businessName, vendorType: d.vendorType,
           logo: `gen:logo:${id}`, logoSpec: { text: initials, bg: palette[0], fg: palette[1] }, coverImage: U(d.vendorType === 'developer' ? 'whiteTerraces' : d.vendorType === 'agent' ? 'homeWhitePorch' : 'siteTeam'),
           tagline: 'New on WeGaat', description: `${d.businessName} is a new ${CONFIG.vendorTypes[d.vendorType].label.toLowerCase()} on WeGaat.`, email: d.email, phone: d.phone, address: UI.loc(d.location),
@@ -5393,7 +5395,7 @@ const PortalViews = {
     },
     mount() {
       if (!window.Chart) { $$('.chart-box').forEach(b => b.innerHTML = '<div class="chart-fallback"><span><i class="bi bi-bar-chart d-block fs-3 mb-2"></i>Charts need an internet connection (Chart.js CDN).</span></div>'); return; }
-      Chart.defaults.font.family = "Manrope, Arial, Liberation Sans, Helvetica, sans-serif"; Chart.defaults.color = '#706B64';
+      Chart.defaults.font.family = "Arial, Liberation Sans, Arimo, Helvetica, sans-serif"; Chart.defaults.color = '#706B64';
       const weeks = 10, labels = [], start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (weeks * 7 - 1));
       for (let i = 0; i < weeks; i++) { const d = new Date(start); d.setDate(d.getDate() + i * 7); labels.push(d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })); }
       const bucket = list => { const arr = Array(weeks).fill(0); list.forEach(r => { const i = Math.floor((new Date(r.createdAt) - start) / 6048e5); if (i >= 0 && i < weeks) arr[i]++; }); return arr; };
@@ -5401,10 +5403,10 @@ const PortalViews = {
       const base = { responsive: true, maintainAspectRatio: false, animation: reduce ? false : { duration: 700 }, plugins: { legend: { labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true } } } };
       if ($('#chLeads')) this.chart('#chLeads', { type: 'line', data: { labels, datasets: [
         { label: 'Inquiries', data: bucket(Leads.visible('propertyInquiries')), borderColor: '#651F35', backgroundColor: 'rgba(101,31,53,.07)', fill: true, tension: .35, pointRadius: 3 },
-        { label: 'Viewing requests', data: bucket(Leads.visible('viewingRequests')), borderColor: '#C8A77D', backgroundColor: 'transparent', tension: .35, pointRadius: 3, borderDash: [5, 4] }] },
+        { label: 'Viewing requests', data: bucket(Leads.visible('viewingRequests')), borderColor: '#D6C6AE', backgroundColor: 'transparent', tension: .35, pointRadius: 3, borderDash: [5, 4] }] },
         options: { ...base, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EDE6DB' } }, x: { grid: { display: false } } } } });
-      if ($('#chUnits')) { const u = Tenant.list('units'); this.chart('#chUnits', { type: 'doughnut', data: { labels: ['Available', 'Reserved', 'Sold'], datasets: [{ data: ['available', 'reserved', 'sold'].map(s => u.filter(x => x.availabilityStatus === s).length), backgroundColor: ['#304C3E', '#C8A77D', '#D8CDBE'], borderWidth: 0 }] }, options: { ...base, cutout: '68%', plugins: { legend: { display: false } } } }); }
-      if ($('#chProjects')) { const c = Tenant.list('constructionProjects'); this.chart('#chProjects', { type: 'bar', data: { labels: Object.values(CONFIG.constructionStatus).map(s => s.label), datasets: [{ label: 'Projects', data: Object.keys(CONFIG.constructionStatus).map(k => c.filter(x => x.constructionStatus === k).length), backgroundColor: ['#304C3E', '#C8A77D', '#A8B4A1', '#D8CDBE'], borderRadius: 6, maxBarThickness: 46 }] }, options: { ...base, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EDE6DB' } }, x: { grid: { display: false } } } } }); }
+      if ($('#chUnits')) { const u = Tenant.list('units'); this.chart('#chUnits', { type: 'doughnut', data: { labels: ['Available', 'Reserved', 'Sold'], datasets: [{ data: ['available', 'reserved', 'sold'].map(s => u.filter(x => x.availabilityStatus === s).length), backgroundColor: ['#7B2D3B', '#D6C6AE', '#D8CDBE'], borderWidth: 0 }] }, options: { ...base, cutout: '68%', plugins: { legend: { display: false } } } }); }
+      if ($('#chProjects')) { const c = Tenant.list('constructionProjects'); this.chart('#chProjects', { type: 'bar', data: { labels: Object.values(CONFIG.constructionStatus).map(s => s.label), datasets: [{ label: 'Projects', data: Object.keys(CONFIG.constructionStatus).map(k => c.filter(x => x.constructionStatus === k).length), backgroundColor: ['#7B2D3B', '#D6C6AE', '#C4A7AC', '#D8CDBE'], borderRadius: 6, maxBarThickness: 46 }] }, options: { ...base, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EDE6DB' } }, x: { grid: { display: false } } } } }); }
     },
     chart(sel, cfg) { Portal.charts.push(new Chart($(sel), cfg)); }
   },
@@ -6041,7 +6043,7 @@ const PortalViews = {
           <div class="col-md-8 fld"><span class="form-label d-block">Logo</span><div class="d-flex gap-3 align-items-center flex-wrap"><img id="logoPrev" src="${esc(vendorLogo(v))}" alt="Current logo" style="width:64px;height:64px;border:1px solid var(--wg-stone)">
             <label class="btn btn-outline-wg btn-sm mb-0" for="logoFile"><i class="bi bi-upload me-1"></i>Upload logo</label><input type="file" id="logoFile" accept="image/*" class="visually-hidden">
             <span class="small text-grey">or monogram</span><input class="form-control form-control-sm" style="width:70px" name="logoText" maxlength="3" value="${esc(v.logoSpec?.text || '')}" aria-label="Monogram text">
-            <input type="color" class="form-control form-control-color" name="logoBg" value="${esc(v.logoSpec?.bg || '#173D36')}" aria-label="Monogram background"><input type="color" class="form-control form-control-color" name="logoFg" value="${esc(v.logoSpec?.fg || '#B89A62')}" aria-label="Monogram colour">
+            <input type="color" class="form-control form-control-color" name="logoBg" value="${esc(v.logoSpec?.bg || '#651F35')}" aria-label="Monogram background"><input type="color" class="form-control form-control-color" name="logoFg" value="${esc(v.logoSpec?.fg || '#CBB89C')}" aria-label="Monogram colour">
             <input type="hidden" name="logo" value="${esc(v.logo || '')}"></div><div class="form-text">Uploaded logos preview in this session only (prototype).</div></div>
           <div class="form-section-title">Contact</div>
           ${Forms.field({ name: 'contactPerson', label: 'Contact person', required: true, value: v.contactPerson, col: 'col-md-6' })}
@@ -6262,7 +6264,7 @@ const Onboarding = {
     ['agent', 'bi-house-door', 'Property vendor', 'You sell condominiums and homes that already exist, for owners or from your own stock.'],
     ['construction', 'bi-bricks', 'Construction company', 'You show completed projects and services, and receive consultation and quotation requests.'],
     ['hybrid', 'bi-diagram-3', 'Development & construction', 'You develop property and also build for clients, so you get both workspaces.']],
-  PALETTES: [['#173D36', '#B89A62', 'Forest & gold'], ['#17221F', '#F7F4ED', 'Charcoal & ivory'], ['#87968A', '#FFFFFF', 'Sage & white'], ['#B89A62', '#0D221D', 'Gold & forest'], ['#7A2E2E', '#F3E6D8', 'Clay & cream'], ['#1F3A5F', '#E8D9B5', 'Navy & sand']],
+  PALETTES: [['#651F35', '#CBB89C', 'Maroon & beige'], ['#302E2B', '#F7F4ED', 'Charcoal & ivory'], ['#A07A80', '#FFFFFF', 'Rose & white'], ['#CBB89C', '#3A1220', 'Beige & maroon'], ['#7A2E2E', '#F3E6D8', 'Clay & cream'], ['#1F3A5F', '#E8DFD0', 'Navy & sand']],
   load() { try { return JSON.parse(localStorage.getItem(CONFIG.onboardingKey) || 'null') || { step: 0, d: {} }; } catch { return { step: 0, d: {} }; } },
   save(s) { localStorage.setItem(CONFIG.onboardingKey, JSON.stringify(s)); },
   clear() { localStorage.removeItem(CONFIG.onboardingKey); },
@@ -6518,7 +6520,7 @@ const App = {
   onScroll() { const h = $('#sfHeader'); if (h) h.classList.toggle('is-scrolled', window.scrollY > 24); },
 
   init() {
-    if (window.Chart) Chart.defaults.font.family = 'Manrope, Arial, Liberation Sans, Helvetica, sans-serif'; /* charts use the interface typeface */
+    if (window.Chart) Chart.defaults.font.family = 'Arial, Liberation Sans, Arimo, Helvetica, sans-serif'; /* charts use the interface typeface */
     DB.load(); Auth.load(); Team.clearRef(); $$('[data-subscribe]').forEach(x => { x.href = subscribeHref(x.dataset.subscribe); }); $$('[data-contact-team]').forEach(x => { x.href = contactTeamHref(x.dataset.contactTeam); }); /* salesperson attribution is not remembered between visits */
     if (Auth.session && !Auth.vendor()) Auth.signOut();
     if (Prefs.get('sbCollapsed', false)) document.body.classList.add('sb-collapsed');
