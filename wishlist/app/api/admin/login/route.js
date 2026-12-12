@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ADMIN_COOKIE, adminConfigured, cookieOptions, newSessionToken, verifyPassword } from '@/lib/auth';
 import { readJson, clientIp } from '@/lib/request';
+import { turnstileOn, verifyTurnstile } from '@/lib/turnstile';
 
 export const runtime = 'nodejs';
 
@@ -18,6 +19,12 @@ export async function POST(req) {
   }
   const body = await readJson(req, { maxBytes: 2048 });
   if (!body.ok) return body.response;
+  // The human check comes first: a bot is turned away before the password is looked at.
+  if (turnstileOn() && !(await verifyTurnstile(body.data.turnstileToken, { action: 'admin-login', ip }))) {
+    recent.push(now);
+    attempts.set(ip, recent);
+    return NextResponse.json({ ok: false, message: 'The security check did not pass. Wait for it to finish, then try again.', check: true }, { status: 403 });
+  }
   const password = typeof body.data.password === 'string' && body.data.password.length <= 200 ? body.data.password : '';
   let tag;
   try {

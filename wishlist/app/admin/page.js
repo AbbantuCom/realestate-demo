@@ -4,6 +4,7 @@ import { resendInfo, resendDomains } from '@/lib/email';
 import { buildEmailSettings } from '@/lib/demoEmail';
 import { loadEmailSettings, sharedDefaults } from '@/lib/emailTemplates';
 import AdminLogin from './AdminLogin';
+import { turnstileOn } from '@/lib/turnstile';
 import AdminDashboard from './AdminDashboard';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +14,7 @@ export const metadata = { title: 'Wish list dashboard', robots: { index: false, 
 export default async function AdminPage({ searchParams }) {
   const sp = await searchParams;
   const session = await adminSession();
-  if (!session) return <AdminLogin configured={adminConfigured()} />;
+  if (!session) return <AdminLogin configured={adminConfigured()} siteKey={turnstileOn() ? (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '').trim() : ''} />;
 
   const resend = resendInfo();
   let entries = [], messages = [], demoHistory = [], dbError = '';

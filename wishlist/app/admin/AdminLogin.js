@@ -1,10 +1,30 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Script from 'next/script';
 import { useRouter } from 'next/navigation';
 import { BrandMark } from '@/components/Brand';
 import PasswordInput from '@/components/PasswordInput';
 
-export default function AdminLogin({ configured }) {
+export default function AdminLogin({ configured, siteKey = '' }) {
+  // Cloudflare Turnstile: the human check. Each token works once, so the widget resets after every try.
+  const boxRef = useRef(null);
+  const widgetRef = useRef(null);
+  const [token, setToken] = useState('');
+  const [scriptReady, setScriptReady] = useState(false);
+  useEffect(() => {
+    if (!siteKey || !configured || !boxRef.current || widgetRef.current !== null) return;
+    if (!scriptReady && !window.turnstile) return;
+    widgetRef.current = window.turnstile.render(boxRef.current, {
+      sitekey: siteKey,
+      action: 'admin-login',
+      callback: t => setToken(t),
+      'expired-callback': () => setToken(''),
+      'error-callback': () => setToken(''),
+    });
+    return () => { if (widgetRef.current !== null && window.turnstile) window.turnstile.remove(widgetRef.current); widgetRef.current = null; };
+  }, [siteKey, configured, scriptReady]);
+  const resetCheck = () => { setToken(''); if (widgetRef.current !== null && window.turnstile) window.turnstile.reset(widgetRef.current); };
+
   const router = useRouter();
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -13,11 +33,13 @@ export default function AdminLogin({ configured }) {
   async function submit(e) {
     e.preventDefault();
     if (!password) { setError('Enter the dashboard password.'); return; }
+    if (siteKey && !token) { setError('Wait for the security check to finish, then sign in.'); return; }
     setBusy(true); setError('');
-    const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) }).catch(() => null);
+    const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password, turnstileToken: token }) }).catch(() => null);
     const body = res ? await res.json().catch(() => ({})) : {};
     if (res && res.ok && body.ok) { router.refresh(); return; }
     setBusy(false);
+    resetCheck();
     setError(body.message || 'Could not sign in. Check your connection.');
   }
 
@@ -34,8 +56,14 @@ export default function AdminLogin({ configured }) {
         <div className="mb-3">
           <PasswordInput id="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} disabled={!configured} autoFocus />
         </div>
+        {siteKey && configured ? (
+          <>
+            <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setScriptReady(true)} />
+            <div ref={boxRef} className="mb-3" style={{ minHeight: 65 }} />
+          </>
+        ) : null}
         {error ? <div className="alert-wg mb-3" role="alert">{error}</div> : null}
-        <button className="btn btn-wg w-100" type="submit" disabled={busy || !configured}>{busy ? 'Signing in' : 'Sign in'}</button>
+        <button className="btn btn-wg w-100" type="submit" disabled={busy || !configured || (Boolean(siteKey) && !token)}>{busy ? 'Signing in' : 'Sign in'}</button>
       </form>
     </div>
   );

@@ -3,13 +3,15 @@ const onVercel = Boolean(process.env.VERCEL);
 
 // Content Security Policy: the browser only runs scripts from this site and only loads
 // images from this site and Unsplash, so injected markup cannot load or send anything.
+// Cloudflare Turnstile (the admin sign-in check) is the one outside script and frame allowed.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://challenges.cloudflare.com`,
+  "frame-src https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data: https://images.unsplash.com",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://challenges.cloudflare.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
