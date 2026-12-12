@@ -40,7 +40,7 @@ a { text-underline-offset: 3px; }
 @media (max-width: 575.98px) { .container-wg { padding: 0 18px; } }
 
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wg-gold-600); }
-.eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+.eyebrow::before, .eyebrow::after { content: none; display: none; }
 .eyebrow.light { color: var(--wg-gold); }
 .lead-wg { font-size: 1.125rem; line-height: 1.7; color: var(--wg-grey); }
 .text-grey { color: var(--wg-grey) !important; }
@@ -138,7 +138,6 @@ a { text-underline-offset: 3px; }
 .sec-head { max-width: 680px; margin-bottom: 52px; }
 .sec-head h2 { font-size: clamp(1.9rem, 3.3vw, 2.75rem); line-height: 1.12; margin: 14px 0 16px; }
 .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
-.sec-head.center .eyebrow::after { content: ''; width: 28px; height: 1px; background: currentColor; }
 @media (max-width: 767.98px) { .section { padding: 72px 0; } .sec-head { margin-bottom: 36px; } }
 
 /* Audience cards */
