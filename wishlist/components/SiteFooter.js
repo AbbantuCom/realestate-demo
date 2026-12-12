@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import Brand from './Brand';
+import { contactEmail } from '@/lib/site';
 
 export default function SiteFooter({ demoUrl = '' }) {
+  const email = contactEmail();
   return (
     <footer className="site-footer">
       <div className="container-wg">
@@ -16,6 +18,7 @@ export default function SiteFooter({ demoUrl = '' }) {
             <Link href="/join?type=vendor">Vendors</Link>
             <Link href="/join?type=construction">Construction companies</Link>
             <Link href="/contact">Contact the WeGaat team</Link>
+            <a href={`mailto:${email}`}><i className="bi bi-envelope me-1" aria-hidden="true" />{email}</a>
             {demoUrl ? (
               <a href={demoUrl} target="_blank" rel="noopener">
                 The demo

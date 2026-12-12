@@ -1,6 +1,7 @@
 import SiteHeader from '@/components/SiteHeader';
 import ContactForm from './ContactForm';
 import { CONTACT_TOPICS, telDigits, waDigits } from '@/lib/fields';
+import { contactEmail } from '@/lib/site';
 
 export const metadata = {
   title: 'Contact the WeGaat team',
@@ -14,8 +15,8 @@ export default async function ContactPage({ searchParams }) {
   const source = pick(sp.ref) === 'demo' ? 'demo' : 'website';
   const demoUrl = process.env.NEXT_PUBLIC_DEMO_URL || '';
 
-  // Optional public details, shown only when they are set in the environment.
-  const email = (process.env.CONTACT_EMAIL || '').trim();
+  // Public details. Email always shows (info@wegaat.com unless CONTACT_EMAIL is set); the rest only when set.
+  const email = contactEmail();
   const phone = (process.env.CONTACT_PHONE || '').trim();
   const whatsapp = (process.env.CONTACT_WHATSAPP || '').trim();
   const hours = (process.env.CONTACT_HOURS || '').trim();

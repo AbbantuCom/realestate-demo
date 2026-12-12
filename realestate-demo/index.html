@@ -455,6 +455,7 @@ body.is-home .sf-header:not(.is-scrolled) .brand-word span,.sf-footer .brand-wor
 .sf-footer li{margin-bottom:.55rem}
 .sf-footer a{color:rgba(244,238,229,.7)}
 .sf-footer a:hover{color:var(--wg-gold)}
+.sf-footer a.ft-mail{color:var(--wg-ivory);text-decoration:underline;text-underline-offset:3px}
 .sf-footer .brand-word{color:var(--wg-ivory)}
 /* Nav dropdowns and the two wish list buttons */
 .sf-dd .dd-toggle{background:none;border:0;display:inline-flex;align-items:center;gap:.3rem}
@@ -1948,6 +1949,8 @@ const CONFIG = {
      "Join wish list" opens /join and "Contact WeGaat team" opens /contact on that site.
      To test against a local copy, change it to 'http://localhost:3000'. */
   wishlistUrl: 'https://www.wegaat.com',
+  /* The real WeGaat team's email, shown in the footer. */
+  contactEmail: 'info@wegaat.com',
   storageKey: 'wegaat.prototype.db.v3',
   repKey: 'wegaat.prototype.rep.v1',
   onboardingKey: 'wegaat.prototype.onboarding.v1',
@@ -4017,7 +4020,7 @@ const SF = {
   renderFooter() {
     $('#sfFooter').innerHTML = `<div class="container-wg">
       <div class="ft-cta">
-        <div class="ft-cta-text"><span class="small-caps">The real WeGaat</span><h2>Ready to put your business on WeGaat?</h2><p>Join the wish list, or ask the team anything first.</p></div>
+        <div class="ft-cta-text"><span class="small-caps">The real WeGaat</span><h2>Ready to put your business on WeGaat?</h2><p>Join the wish list, or ask the team anything first. Email us at <a class="ft-mail" href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>.</p></div>
         <div class="ft-cta-actions"><a class="btn btn-join" href="${subscribeHref()}" target="_blank" rel="noopener" data-subscribe=""><i class="bi bi-person-plus" aria-hidden="true"></i>Join wish list</a><a class="btn btn-team-light" href="${contactTeamHref()}" target="_blank" rel="noopener" data-contact-team=""><i class="bi bi-chat-left-text" aria-hidden="true"></i>Contact WeGaat team</a></div>
       </div>
       <div class="row g-5">
@@ -4033,7 +4036,7 @@ const SF = {
         <div class="col-6 col-lg-2"><h6>Construction</h6><ul>${Market.builders().map(v => `<li><a href="#/company/${v.id}">${esc(v.businessName)}</a></li>`).join('')}<li><a href="#/builders">All companies</a></li></ul></div>
         <div class="col-6 col-lg-2"><h6>Locations</h6><ul>${CONFIG.locations.slice(0, 6).map(l => `<li><a href="#/properties?location=${l.id}">${esc(l.name)}</a></li>`).join('')}</ul></div>
       </div>
-      <div class="row g-4 mt-2"><div class="col-lg-8 offset-lg-4"><div class="d-flex flex-wrap gap-4 small"><a href="${subscribeHref()}" target="_blank" rel="noopener" data-subscribe="">Join wish list</a><a href="${contactTeamHref()}" target="_blank" rel="noopener" data-contact-team="">Contact WeGaat team</a><a href="#/vendor/register">List your business</a><a href="#/vendor/login">Vendor sign in</a><a href="#/about">About WeGaat</a><a href="#/legal/privacy">Privacy Policy</a><a href="#/legal/terms">Terms and Conditions</a><a href="#/videos">Video tours</a><a href="#/legal/demo-terms">Demo Account Terms</a><button class="footer-btn" data-action="reset-demo">Reset demo data</button></div></div></div>
+      <div class="row g-4 mt-2"><div class="col-lg-8 offset-lg-4"><div class="d-flex flex-wrap gap-4 small"><a href="${subscribeHref()}" target="_blank" rel="noopener" data-subscribe="">Join wish list</a><a href="${contactTeamHref()}" target="_blank" rel="noopener" data-contact-team="">Contact WeGaat team</a><a href="mailto:${esc(CONFIG.contactEmail)}"><i class="bi bi-envelope me-1" aria-hidden="true"></i>${esc(CONFIG.contactEmail)}</a><a href="#/vendor/register">List your business</a><a href="#/vendor/login">Vendor sign in</a><a href="#/about">About WeGaat</a><a href="#/legal/privacy">Privacy Policy</a><a href="#/legal/terms">Terms and Conditions</a><a href="#/videos">Video tours</a><a href="#/legal/demo-terms">Demo Account Terms</a><button class="footer-btn" data-action="reset-demo">Reset demo data</button></div></div></div>
       <div class="footer-bottom"><span>© ${new Date().getFullYear()} WeGaat, interactive prototype. All businesses, listings and people shown are fictional.</span><span>Market: ${esc(CONFIG.market.name)} · Prices in ${CONFIG.market.currency}</span></div>
     </div>`;
   },

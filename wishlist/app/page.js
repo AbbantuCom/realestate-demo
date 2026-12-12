@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import { contactEmail } from '@/lib/site';
 
 const img = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 const demoUrl = process.env.NEXT_PUBLIC_DEMO_URL || '';
@@ -234,7 +235,7 @@ export default function Home() {
             <div className="contact-box" id="contact">
               <div>
                 <h3>Still have a question?</h3>
-                <p>Ask about pricing, a guided walkthrough or a partnership. A real person on the team will reply.</p>
+                <p>Ask about pricing, a guided walkthrough or a partnership. A real person on the team will reply. You can also email us at <a href={`mailto:${contactEmail()}`}>{contactEmail()}</a>.</p>
               </div>
               <div className="actions">
                 <Link className="btn btn-wg" href="/contact">Contact the WeGaat team</Link>

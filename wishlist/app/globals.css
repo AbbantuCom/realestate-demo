@@ -23,7 +23,7 @@
   --bs-body-font-family: var(--font-body);
   --bs-body-color: var(--wg-ink);
   --bs-body-bg: var(--color-background);
-  --bs-link-color-rgb: 48, 76, 62;
+  --bs-link-color-rgb: 123, 45, 59;
   --bs-link-hover-color-rgb: 101, 31, 53;
   --bs-border-color: var(--wg-stone);
   --bs-focus-ring-color: rgba(123, 45, 59, 0.25);

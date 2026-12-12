@@ -43,7 +43,7 @@ To get email alerts locally, fill in `RESEND_API_KEY` and `NOTIFY_EMAIL` in `.en
 | `ADMIN_SESSION_SECRET` | A random string that signs the dashboard cookie (`openssl rand -base64 32`). |
 | `SITE_URL` | This site's public address. It is used for the "Open dashboard" button in the alert email. |
 | `NEXT_PUBLIC_DEMO_URL` | Optional. Where the "View the demo" links point. Leave empty to hide them. Also fills in the demo link the first time you open **Send emails**. |
-| `CONTACT_EMAIL`, `CONTACT_PHONE`, `CONTACT_WHATSAPP`, `CONTACT_HOURS` | Optional. The team's own email, phone, WhatsApp number and opening hours, shown on the contact page. Each one that is empty is hidden. |
+| `CONTACT_EMAIL`, `CONTACT_PHONE`, `CONTACT_WHATSAPP`, `CONTACT_HOURS` | The team's own email, phone, WhatsApp number and opening hours, shown on the contact page. The email defaults to info@wegaat.com and also shows in the footer and on the landing page; the others are hidden when empty. |
 
 The full list with examples is in `.env.example`.
 

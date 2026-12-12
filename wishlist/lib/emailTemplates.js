@@ -4,6 +4,7 @@
 import { getSettings } from './mongodb';
 import { buildEmailSettings, DEMO_TEMPLATE_ID, MAX_TEMPLATES } from './demoEmail';
 import { resendInfo } from './email';
+import { contactEmail } from './site';
 
 const DOC_ID = 'emailTemplates';
 const LEGACY_ID = 'demoEmail'; // the single demo template the first version stored
@@ -16,7 +17,7 @@ export function sharedDefaults() {
   return {
     demoLink: demoUrlSetting(),
     fromName: resendInfo().fromName || 'WeGaat',
-    contactEmail: (process.env.CONTACT_EMAIL || '').trim().toLowerCase(),
+    contactEmail: contactEmail().toLowerCase(),
   };
 }
 
