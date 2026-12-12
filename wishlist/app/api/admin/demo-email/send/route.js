@@ -3,7 +3,7 @@ import { ObjectId } from 'mongodb';
 import { readJson, isObjectIdString } from '@/lib/request';
 import { isAdmin } from '@/lib/auth';
 import { getCollection, getMessages, getDemoEmails, serialize } from '@/lib/mongodb';
-import { validateEmail, renderDemoEmail, usesDemoLink, MAX_RECIPIENTS } from '@/lib/demoEmail';
+import { validateEmail, renderDemoEmail, usesDemoLink, demoLinkFor, MAX_RECIPIENTS } from '@/lib/demoEmail';
 import { keepUsedTemplate } from '@/lib/emailTemplates';
 import { EMAIL_RE, cleanLine } from '@/lib/fields';
 import { sendEmail, resendInfo } from '@/lib/email';
@@ -33,7 +33,7 @@ function explainResend(res) {
 }
 
 // The button's address, kept in the history.
-const buttonTarget = t => (t.buttonLink === 'demo' ? t.demoLink : t.buttonLink === 'custom' ? t.buttonUrl : t.buttonLink === 'contact' ? `mailto:${t.contactEmail}` : '');
+const buttonTarget = t => (t.buttonLink === 'demo' ? demoLinkFor(t) : t.buttonLink === 'custom' ? t.buttonUrl : t.buttonLink === 'contact' ? `mailto:${t.contactEmail}` : '');
 
 const bad = (message, status = 400, extra = {}) => NextResponse.json({ ok: false, message, ...extra }, { status });
 
@@ -98,7 +98,7 @@ export async function POST(req) {
     const now = new Date();
     const record = {
       email: r.email, name: r.name, company: r.company, entryId: r.entryId, messageId: r.messageId,
-      templateId: template.id, templateName: template.name, subject, link: buttonTarget(mailData), demoLink: withDemo ? shared.demoLink : null,
+      templateId: template.id, templateName: template.name, subject, link: buttonTarget(mailData), demoLink: withDemo ? demoLinkFor(mailData) : null,
       fromEmail: sender.fromEmail, contactEmail: shared.contactEmail, test,
       status: res.ok ? 'sent' : 'failed', error: res.ok ? null : explainResend(res), createdAt: now, via: 'resend', resendId: res.ok ? res.id : null,
     };

@@ -36,6 +36,7 @@ export default function DemoEmailPanel({ entries, messages, setEntries, setMessa
   const [q, setQ] = useState('');
   const [show, setShow] = useState('all');
   const [picked, setPicked] = useState({});
+  const [chosenQ, setChosenQ] = useState('');
   const [manual, setManual] = useState('');
   const [previewFor, setPreviewFor] = useState('');
   const [narrow, setNarrow] = useState(false);
@@ -97,6 +98,21 @@ export default function DemoEmailPanel({ entries, messages, setEntries, setMessa
   const sample = recipients.find(r => r.email === previewFor) || recipients[0] || { name: '', company: '' };
   const preview = useMemo(() => renderDemoEmail(t, sample, { siteUrl }), [t, sample, siteUrl]);
   const previewDoc = preview.html.replace('<head>', '<head><base target="_blank">');
+
+  // Takes one person off the chosen list, whether they were ticked or typed in.
+  const removeRecipient = email => {
+    setPicked(x => { const n = { ...x }; delete n[email]; return n; });
+    setManual(m => String(m || '').split(/[\n,;]+/).filter(part => {
+      const mm = part.match(/<([^>]+)>/);
+      return part.trim() && (mm ? mm[1] : part).trim().toLowerCase() !== email;
+    }).map(x => x.trim()).join('\n'));
+    if (previewFor === email) setPreviewFor('');
+  };
+  const chosenShown = useMemo(() => {
+    const s = chosenQ.trim().toLowerCase();
+    const list = recipients.slice(0, MAX_RECIPIENTS);
+    return s ? list.filter(r => [r.name, r.company, r.email].some(v => String(v || '').toLowerCase().includes(s))) : list;
+  }, [recipients, chosenQ]);
 
   const toggle = p => setPicked(x => { const n = { ...x }; if (n[p.email]) delete n[p.email]; else n[p.email] = p; return n; });
   const allShownPicked = shown.length > 0 && shown.every(p => picked[p.email]);
@@ -235,7 +251,7 @@ export default function DemoEmailPanel({ entries, messages, setEntries, setMessa
       setEntries(xs => xs.map(e => (addrs.has(e.email) ? { ...e, demoOpenedAt: now } : e)));
       setMessages(xs => xs.map(m => (addrs.has(m.email) ? { ...m, demoOpenedAt: now } : m)));
     }
-    const link = cur.buttonLink === 'demo' ? emails.shared.demoLink : cur.buttonLink === 'custom' ? cur.buttonUrl : cur.buttonLink === 'contact' && emails.shared.contactEmail ? `mailto:${emails.shared.contactEmail}` : '';
+    const link = cur.buttonLink === 'demo' ? (cur.demoUrl || emails.shared.demoLink) : cur.buttonLink === 'custom' ? cur.buttonUrl : cur.buttonLink === 'contact' && emails.shared.contactEmail ? `mailto:${emails.shared.contactEmail}` : '';
     fetch('/api/admin/demo-email/log', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
       body: JSON.stringify({ method, subject, templateId: cur.id, templateName: cur.name, link, usesDemo: withDemo, recipients: list.map(({ email, name, company, entryId, messageId }) => ({ email, name, company, entryId, messageId })) }),
@@ -336,7 +352,7 @@ export default function DemoEmailPanel({ entries, messages, setEntries, setMessa
             <h2 className="demo-h"><span className="num">1</span>Demo link</h2>
             <Field id="de-demoLink" label="Paste the demo link" hint={withDemo ? 'Shared by every email whose button opens the demo. Change it here whenever the demo moves.' : `Shared by every email that opens the demo. "${cur.name}" does not use it.`} error={errors.demoLink}>
               <div className="d-flex gap-2">
-                <input id="de-demoLink" className={`form-control${inv('demoLink')}`} type="url" inputMode="url" placeholder="https://wegaat-demo.vercel.app" value={t.demoLink} maxLength={DEMO_LIMITS.demoLink} onChange={e => set('demoLink', e.target.value)} {...aria('demoLink')} />
+                <input id="de-demoLink" className={`form-control${inv('demoLink')}`} type="url" inputMode="url" placeholder="https://demo.wegaat.com" value={t.demoLink} maxLength={DEMO_LIMITS.demoLink} onChange={e => set('demoLink', e.target.value)} {...aria('demoLink')} />
                 {t.demoLink && !errors.demoLink ? <a className="btn btn-line btn-sm d-flex align-items-center" href={t.demoLink} target="_blank" rel="noopener noreferrer" title="Open the link to check it">Open</a> : null}
               </div>
             </Field>
@@ -415,6 +431,14 @@ export default function DemoEmailPanel({ entries, messages, setEntries, setMessa
               <Field id="de-buttonUrl" label="Button link" error={errors.buttonUrl}>
                 <input id="de-buttonUrl" className={`form-control${inv('buttonUrl')}`} type="url" inputMode="url" value={t.buttonUrl} maxLength={DEMO_LIMITS.buttonUrl} onChange={e => set('buttonUrl', e.target.value)} placeholder="https://" {...aria('buttonUrl')} />
               </Field>
+            ) : null}
+            {t.buttonLink === 'demo' ? (
+            <Field id="de-demoUrl" label="Demo link for this email" optional hint={emails.shared.demoLink ? `Leave empty to use the shared demo link (${emails.shared.demoLink}).` : 'Leave empty to use the shared demo link at the top.'} error={errors.demoUrl}>
+              <div className="d-flex gap-2">
+                <input id="de-demoUrl" className={`form-control${inv('demoUrl')}`} type="url" inputMode="url" value={t.demoUrl || ''} maxLength={DEMO_LIMITS.demoUrl} onChange={e => set('demoUrl', e.target.value)} placeholder="https://demo.wegaat.com" {...aria('demoUrl')} />
+                {t.demoUrl && !errors.demoUrl ? <a className="btn btn-line btn-sm d-flex align-items-center" href={t.demoUrl} target="_blank" rel="noopener noreferrer" title="Open the link to check it">Open</a> : null}
+              </div>
+            </Field>
             ) : null}
             <Field id="de-imageUrl" label="Banner image link" optional hint="Leave empty for an email without a photo." error={errors.imageUrl}>
               <div className="d-flex gap-2">
@@ -546,8 +570,16 @@ export default function DemoEmailPanel({ entries, messages, setEntries, setMessa
                         <input className="form-check-input" type="checkbox" id="de-empty" checked={emptyBody} onChange={e => setEmptyBody(e.target.checked)} />
                         <label className="form-check-label small" htmlFor="de-empty">Leave the message empty, I will paste the designed email</label>
                       </div>
+                      {recipients.length > 1 ? (
+                        <div className="search mb-2">
+                          <i className="bi bi-search" aria-hidden="true" />
+                          <label className="visually-hidden" htmlFor="de-chosen-q">Search the people chosen</label>
+                          <input id="de-chosen-q" className="form-control" type="search" placeholder="Search the people chosen" value={chosenQ} onChange={e => setChosenQ(e.target.value)} />
+                        </div>
+                      ) : null}
+                      {!chosenShown.length ? <p className="small text-grey mb-2">Nobody chosen matches &quot;{chosenQ}&quot;.</p> : null}
                       <ul className="app-list">
-                        {recipients.slice(0, MAX_RECIPIENTS).map(r => {
+                        {chosenShown.map(r => {
                           const m = renderDemoEmail(t, r, { siteUrl });
                           const parts = { to: [r.email], subject: m.subject, body: emptyBody ? '' : m.text };
                           const mt = mailtoLink(parts);
@@ -561,6 +593,7 @@ export default function DemoEmailPanel({ entries, messages, setEntries, setMessa
                                 <a className="btn btn-wg btn-sm" href={gmailLink(parts)} target="_blank" rel="noopener noreferrer" onClick={() => markOpened([r], 'gmail', m.subject)} aria-label={`Send to ${r.email} with Gmail`}><i className="bi bi-send me-1" aria-hidden="true" />Send with Gmail</a>
                                 <a className="btn btn-line btn-sm" href={mt} onClick={() => markOpened([r], 'app', m.subject)} aria-label={`Send to ${r.email} with your email app`}><i className="bi bi-envelope me-1" aria-hidden="true" />Send with email app</a>
                                 <button type="button" className="btn btn-line btn-sm" onClick={() => copyDesign(r)} aria-label={`Copy the designed email for ${r.email}`}><i className="bi bi-clipboard me-1" aria-hidden="true" />Copy design</button>
+                                <button type="button" className="btn btn-line btn-sm text-danger" onClick={() => removeRecipient(r.email)} aria-label={`Remove ${r.email} from the people chosen`} title="Take this person off the list"><i className="bi bi-trash me-1" aria-hidden="true" />Remove</button>
                               </div>
                               {mt.length > MAILTO_SAFE_LENGTH ? <div className="small text-grey w-100">This message is long, so some email apps may cut it short. Gmail, or Copy design, avoids that.</div> : null}
                             </li>

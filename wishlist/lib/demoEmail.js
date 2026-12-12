@@ -10,7 +10,7 @@ import { EMAIL_RE, cleanLine, cleanText } from './fields';
 
 export const DEMO_LIMITS = {
   demoLink: 500, fromName: 80, contactEmail: 160, name: 60, subject: 150, preheader: 150, heading: 120,
-  greeting: 120, message: 3000, highlightsTitle: 60, highlights: 1200, buttonLabel: 40, buttonUrl: 500, imageUrl: 500, signOff: 300,
+  greeting: 120, message: 3000, highlightsTitle: 60, highlights: 1200, buttonLabel: 40, buttonUrl: 500, demoUrl: 500, imageUrl: 500, signOff: 300,
 };
 export const MAX_RECIPIENTS = 30;
 export const MAX_TEMPLATES = 20;
@@ -109,7 +109,7 @@ export const STARTER_TEMPLATES = [
 // A new, empty email.
 export const BLANK_TEMPLATE = {
   name: 'New email', subject: '', preheader: '', heading: '', greeting: 'Hello {name},', message: '',
-  highlightsTitle: '', highlights: '', buttonLink: 'none', buttonLabel: '', buttonUrl: '', imageUrl: '', signOff: SIGN_OFF, showWishlistLink: false,
+  highlightsTitle: '', highlights: '', buttonLink: 'none', buttonLabel: '', buttonUrl: '', demoUrl: '', imageUrl: '', signOff: SIGN_OFF, showWishlistLink: false,
 };
 
 /** The demo link email with the shared settings, as one flat object (as the first version stored it). */
@@ -119,6 +119,8 @@ export const starterFor = id => STARTER_TEMPLATES.find(s => s.id === id) || null
 export const newTemplateId = () => `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 /** True when the email's button is the demo link, so sending it counts as "demo sent". */
 export const usesDemoLink = t => Boolean(t) && t.buttonLink === 'demo';
+/** The demo link an email uses: its own, when filled in, otherwise the shared one. */
+export const demoLinkFor = t => (t && (t.demoUrl || t.demoLink)) || '';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -168,6 +170,7 @@ export function validateOneTemplate(raw = {}) {
     buttonLink: BUTTON_VALUES.includes(raw.buttonLink) ? raw.buttonLink : 'none',
     buttonLabel: cleanLine(raw.buttonLabel),
     buttonUrl: cleanLine(raw.buttonUrl),
+    demoUrl: cleanLine(raw.demoUrl),
     imageUrl: cleanLine(raw.imageUrl),
     signOff: cleanText(raw.signOff),
     showWishlistLink: raw.showWishlistLink === true,
@@ -182,6 +185,7 @@ export function validateOneTemplate(raw = {}) {
   if (PLACEHOLDER.test(data.subject)) errors.subject = 'Replace the text in square brackets.';
   if (data.buttonLink !== 'none' && !data.buttonLabel) errors.buttonLabel = 'Enter the button text.';
   if (data.buttonLink === 'custom' && !isWebLink(data.buttonUrl)) errors.buttonUrl = 'Paste a full link that starts with https://';
+  if (data.demoUrl && !isWebLink(data.demoUrl)) errors.demoUrl = 'Paste a full link that starts with https://, or leave it empty.';
   if (data.imageUrl && !(isWebLink(data.imageUrl) && data.imageUrl.startsWith('https://'))) errors.imageUrl = 'Use an image link that starts with https://, or leave it empty.';
   return { data, errors };
 }
@@ -195,7 +199,7 @@ export function validateEmail(rawShared = {}, rawTemplate = {}, { requireContact
   const s = validateShared(rawShared);
   const t = validateOneTemplate(rawTemplate);
   const errors = { ...s.errors, ...t.errors };
-  if (t.data.buttonLink === 'demo' && !s.data.demoLink && !errors.demoLink) errors.demoLink = 'Paste the demo link. This email\'s button opens it.';
+  if (t.data.buttonLink === 'demo' && !s.data.demoLink && !t.data.demoUrl && !errors.demoLink && !errors.demoUrl) errors.demoLink = 'Paste the demo link. This email\'s button opens it.';
   if (!s.data.contactEmail && !errors.contactEmail) {
     if (requireContact) errors.contactEmail = 'Enter the email address people should contact.';
     else if (t.data.buttonLink === 'contact') errors.contactEmail = 'Enter the contact email. This email\'s button writes to it.';
@@ -292,7 +296,7 @@ export function renderDemoEmail(template, recipient = {}, { siteUrl = '' } = {})
   const contact = t.contactEmail || '';
   // Where the button goes: the demo, your contact email, another link, or nowhere (no button).
   const mode = BUTTON_VALUES.includes(t.buttonLink) ? t.buttonLink : 'demo';
-  const link = mode === 'none' ? '' : mode === 'contact' ? (contact ? `mailto:${contact}` : '#') : mode === 'custom' ? (t.buttonUrl || '#') : (t.demoLink || '#');
+  const link = mode === 'none' ? '' : mode === 'contact' ? (contact ? `mailto:${contact}` : '#') : mode === 'custom' ? (t.buttonUrl || '#') : (demoLinkFor(t) || '#');
   const webLink = link.startsWith('mailto:') ? '' : link;
   const site = String(siteUrl || '').replace(/\/$/, '');
   const joinLink = t.showWishlistLink && site ? `${site}/join` : '';
