@@ -18,7 +18,9 @@
 
 <!-- Link previews: what WhatsApp, Facebook, LinkedIn, X, Slack, iMessage and others show when this link is shared.
      The image must be a full https address, so it uses the demo's own hero photograph (1200 x 630, about 180 KB).
-     When the demo has its final address, add it here as  <meta property="og:url" content="https://...">  and  <link rel="canonical" href="https://..."> -->
+     The demo's production address is https://demo.wegaat.com -->
+<meta property="og:url" content="https://demo.wegaat.com/">
+<link rel="canonical" href="https://demo.wegaat.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeGaat">
 <meta property="og:locale" content="en_GB">
@@ -1942,10 +1944,10 @@ h1,h2,.h1,.h2,.font-display,.display-title,.brand-word,.modal-title,.offcanvas-t
    CONFIG.locations to re-target the marketplace to another city.
    ===================================================================== */
 const CONFIG = {
-  /* Wish list (the Next.js app in the wishlist folder). After deploying it to Vercel,
-     replace this with your address, for example 'https://your-project.vercel.app'.
-     "Join wish list" opens /join and "Contact WeGaat team" opens /contact on that site. */
-  wishlistUrl: 'http://localhost:3000',
+  /* Wish list (the Next.js app in the wishlist folder), live at https://www.wegaat.com.
+     "Join wish list" opens /join and "Contact WeGaat team" opens /contact on that site.
+     To test against a local copy, change it to 'http://localhost:3000'. */
+  wishlistUrl: 'https://www.wegaat.com',
   storageKey: 'wegaat.prototype.db.v3',
   repKey: 'wegaat.prototype.rep.v1',
   onboardingKey: 'wegaat.prototype.onboarding.v1',
