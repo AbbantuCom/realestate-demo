@@ -102,6 +102,7 @@ export default function JoinForm({ initialType = '', source = 'website' }) {
       <section className="form-block" data-field="businessType">
         <h2><span className="num">1</span>What kind of business are you?</h2>
         <p className="block-sub">The rest of the form adapts to your choice.</p>
+        <p className="tap-hint"><i className="bi bi-hand-index-thumb" aria-hidden="true" /><span>Tap or click below to specify what kind of business you are.</span></p>
         <div className="type-cards" role="radiogroup" aria-label="Business type">
           {BUSINESS_TYPES.map(t => (
             <label key={t.value} className={`type-card${type === t.value ? ' active' : ''}`}>
@@ -109,6 +110,7 @@ export default function JoinForm({ initialType = '', source = 'website' }) {
               <i className={`bi ${t.icon}`} aria-hidden="true" />
               <strong>{t.label}</strong>
               <span>{t.blurb}</span>
+              <em className="type-card-cta" aria-hidden="true">{type === t.value ? 'Selected' : <><span className="tap-word-touch">Tap</span><span className="tap-word-mouse">Click</span> to choose</>}</em>
             </label>
           ))}
         </div>

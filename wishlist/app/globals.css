@@ -567,3 +567,23 @@ h3, h4, h5, .form-block h2, .drawer h2, .admin-main h2.h4 { font-family: var(--f
   .bulk-more > .btn { width: 100%; }
   .bulk-menu { left: auto; right: 0; }
 }
+
+/* Business type cards: make them read as tappable */
+.tap-hint { display: flex; align-items: center; gap: 8px; margin: -10px 0 18px 40px; font-size: 14px; font-weight: 600; color: var(--wg-garnet); }
+.tap-hint i { display: inline-block; font-size: 18px; transform: rotate(180deg); animation: tap-nudge 1.6s ease-in-out infinite; }
+@keyframes tap-nudge { 0%, 100% { transform: rotate(180deg) translateY(0); } 50% { transform: rotate(180deg) translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .tap-hint i { animation: none; } }
+.tap-word-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .tap-word-touch { display: none; } .tap-word-mouse { display: inline; } }
+.type-card::after { content: '\F28A'; font-family: 'bootstrap-icons' !important; position: absolute; right: 14px; top: 14px; color: var(--wg-stone-2); font-size: 18px; }
+.type-card.active::after { content: '\F26A'; }
+.type-card { box-shadow: 0 1px 3px rgba(0,0,0,.06); transition: border-color .2s, box-shadow .2s, background .2s, transform .15s; }
+.type-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); border-color: var(--wg-garnet); }
+.type-card:hover::after { color: var(--wg-garnet); }
+.type-card:active { transform: scale(.98); }
+.type-card .type-card-cta { display: inline-block; margin-top: 12px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--wg-garnet); }
+.type-card.active .type-card-cta { color: var(--wg-garnet); }
+@media (max-width: 575.98px) { .tap-hint { margin-left: 0; } }
+.type-card .type-card-cta span { display: inline; margin: 0; color: inherit; font-size: inherit; }
+.type-card .type-card-cta .tap-word-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .type-card .type-card-cta .tap-word-touch { display: none; } .type-card .type-card-cta .tap-word-mouse { display: inline; } }
